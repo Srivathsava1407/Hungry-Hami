@@ -263,7 +263,7 @@ def set_hamster(expression, alt_text):
         "src",
         f"hamster_images/hamster_{expression}.webp"
     )
-    image.setAttribute("all", alt_text)
+    image.setAttribute("alt", alt_text)
 
 async def turn_hamster_evil(round_number_when_lost):
     await asyncio.sleep(3)
