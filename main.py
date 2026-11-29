@@ -1,5 +1,7 @@
 import random
 
+import asyncio
+
 from pyscript import web, when
 import rules
 
@@ -11,6 +13,7 @@ hearts = 5
 round_objects = []
 matching_count = 0
 correct_selected = 0
+round_number = 0
 selected_difficulty = None
 round_active = False
 game_over = False
@@ -38,8 +41,9 @@ def choose_difficulty(event):
 # define the event handler for the start button click
 @when("click", "#start-button")
 def start_game(event):
-    global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over
+    global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
 
+    round_number += 1
     hearts = 5
     game_over = False
     set_hamster("sweet", "A cheerful hamster idle")
@@ -52,13 +56,14 @@ def start_game(event):
     web.page["hearts"].textContent = hearts * "❤️"
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
+    web.page["hamster_image"]._dom_element.classList.remove("hamster_attack")
 
     round_active = True
     show_history()
 
 # define the event handler for the object selection click
 def choose_object(event):
-    global current_rule, hearts, correct_selected, selected_item, game_over
+    global current_rule, hearts, correct_selected, selected_item, game_over, round_number
 
     if current_rule is None or game_over:
         return
@@ -95,6 +100,7 @@ def choose_object(event):
             game_over = True
             set_hamster("crazy", "A crazy hamster image jumps onto you")
             web.page["hamster_image"]._dom_element.classList.add("hamster_attack")
+            asyncio.create_task(turn_hamster_evil(round_number))
             web.page["game-message"].textContent = "You Lose!"
 
     history_inventory(is_correct, button)
@@ -258,3 +264,10 @@ def set_hamster(expression, alt_text):
         f"hamster_images/hamster_{expression}.webp"
     )
     image.setAttribute("all", alt_text)
+
+async def turn_hamster_evil(round_number_when_lost):
+    await asyncio.sleep(3)
+
+    # Don't let an old timer affect a game that has since restarted.
+    if round_number == round_number_when_lost and game_over:
+        set_hamster("evil", "An evil hamster.")
