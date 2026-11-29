@@ -35,9 +35,11 @@ body {
 }
 
 .hamster_attack {
-    position: relative;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 20;
-    animation: hamster_attack 0.9s ease-in forwards;
 }
 
 @keyframes hamster_attack {
