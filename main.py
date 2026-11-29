@@ -100,6 +100,7 @@ def choose_object(event):
             game_over = True
             set_hamster("crazy", "A crazy hamster image jumps onto you")
             web.page["hamster_image"]._dom_element.classList.add("hamster_attack")
+            web.page["background"]._dom_element.classList.add("evil_gradient")
             asyncio.create_task(turn_hamster_evil(round_number))
             web.page["game-message"].textContent = "You Lose!"
 
