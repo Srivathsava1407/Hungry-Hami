@@ -110,14 +110,20 @@ header {
     }
 
 footer {
+    position: static;
+}
+
+#hamster_display_section {
     position: fixed;
     bottom: 0;
     left: 0;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    z-index: 20;
+}
+
+footer > section:last-child {
+    position: fixed;
+    bottom: 0;
+    right: 0;
 }
 
 #modal-credits {
