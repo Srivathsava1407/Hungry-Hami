@@ -57,6 +57,7 @@ def start_game(event):
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
     web.page["hamster_image"]._dom_element.classList.remove("hamster_attack")
+    web.page["background"]._dom_element.classList.remove("evil_gradient")
 
     round_active = True
     show_history()

@@ -29,6 +29,27 @@ body {
     }
 }
 
+.evil_gradient {
+    z-index: 19;
+    background: linear-gradient(
+        to bottom,
+        rgb(116, 0, 23) 25%,
+        rgb(152, 0, 33) 50%,
+        rgba(184, 0, 37, 0.65) 75%,
+        transparent 100%);
+    transform-origin: top;
+    animation: gradientshift 3s ease-in-out forwards;
+}
+
+@keyframes gradientshift {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
 #hamster_image {
     height: 15rem;
     width: 15rem;
