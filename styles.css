@@ -52,7 +52,9 @@ body {
 
 #hamster_image {
     height: 15rem;
-    width: 15rem;
+    width: auto;
+    max-width: 90vw;
+    object-fit: contain;
 }
 
 .hamster_attack {
