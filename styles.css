@@ -66,6 +66,30 @@ body {
     width: auto;
 }
 
+.hamster_devour {
+    /* anchors expansion directly onto mouth*/
+    transform-origin: 50% 46%;
+    animation: devour_player 2.5s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+@keyframes devour_player {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    30% {
+        /* Slow, eerie creep forward */
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+    70% {
+        /* Lunging closer */
+        transform: translate(-50%, -50%) scale(3.5);
+    }
+    100% {
+        /* Teeth completely devour and fill the entire screen */
+        transform: translate(-50%, -50%) scale(22);
+    }
+}
+
 .btn-primary {
     background-color: #ff8da1; /* Soft pink */
     color: white;

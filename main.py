@@ -56,7 +56,7 @@ def start_game(event):
     web.page["hearts"].textContent = hearts * "❤️"
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
-    web.page["hamster_image"]._dom_element.classList.remove("hamster_attack")
+    web.page["hamster_image"]._dom_element.classList.remove("hamster_attack", "hamster_devour")
     web.page["background"]._dom_element.classList.remove("evil_gradient")
 
     round_active = True
@@ -268,8 +268,16 @@ def set_hamster(expression, alt_text):
     image.setAttribute("alt", alt_text)
 
 async def turn_hamster_evil(round_number_when_lost):
+    # 1. Brief pause for the initial crazy hamster jump
     await asyncio.sleep(5)
 
-    # Don't let an old timer affect a game that has since restarted.
+    # 2. Swap to evil hamster
     if round_number == round_number_when_lost and game_over:
-        set_hamster("evil", "An evil hamster.")
+        set_hamster("evil", "An evil hamster staring at you.")
+
+        # 3. Wait 2 seconds while the player stares at the evil grin
+        await asyncio.sleep(3)
+
+        # 4. If game hasn't been restarted, trigger the devour animation!
+        if round_number == round_number_when_lost and game_over:
+            web.page["hamster_image"]._dom_element.classList.add("hamster_devour")
