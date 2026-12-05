@@ -268,7 +268,7 @@ def set_hamster(expression, alt_text):
     image.setAttribute("alt", alt_text)
 
 async def turn_hamster_evil(round_number_when_lost):
-    await asyncio.sleep(3)
+    await asyncio.sleep(5)
 
     # Don't let an old timer affect a game that has since restarted.
     if round_number == round_number_when_lost and game_over:
