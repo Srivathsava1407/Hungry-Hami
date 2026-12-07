@@ -158,12 +158,20 @@ footer > section:last-child {
     display: none;
 }
 
+.object.is-hidden {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none; /* Prevents any clicks on the invisible slot */
+}
+
 .objects {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 6rem);
     justify-content: center;
-    flex-wrap: wrap;
+    place-items: center;
     gap: 1rem;
     margin: 2rem 15rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .object:focus-visible {

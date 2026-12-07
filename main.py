@@ -233,8 +233,13 @@ def history_inventory(is_correct, clicked_button):
     )
     destination = web.page[destination_id]
 
-    clicked_button.disabled = True
-    destination._dom_element.appendChild(clicked_button)
+    # 1. Create a copy of the button for the history drawer
+    history_copy = clicked_button.cloneNode(True)
+    history_copy.disabled = True
+    destination._dom_element.appendChild(history_copy)
+
+    # 2. Hide the original button in the main grid so its space stays reserved
+    clicked_button.classList.add("is-hidden")
 
 # function to check the display condition for the history section
 def show_history():
