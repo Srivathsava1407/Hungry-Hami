@@ -43,6 +43,10 @@ def choose_difficulty(event):
 def start_game(event):
     global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
 
+    if current_rule == None:
+        web.page["game-message"].textContent = "Please pick a difficulty first!"
+        return
+
     round_number += 1
     hearts = 5
     game_over = False
