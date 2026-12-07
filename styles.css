@@ -163,7 +163,7 @@ footer > section:last-child {
     justify-content: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin: 2rem auto;
+    margin: 2rem 15rem;
 }
 
 /*.object {
