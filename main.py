@@ -219,6 +219,9 @@ def show_objects(items):
         button.style["color"] = item["color"]
         button._dom_element.setAttribute("data-index", str(index))
 
+        # Each object appears 0.05 seconds after the previous one
+        button.style["animation-delay"] = f"{index * 0.05}s"
+
         button.innerHTML = f"""
             <svg class="shape-svg" viewBox="0 0 576 576" aria-hidden="true">
                 <use href="{svg_path}#shape"></use>
