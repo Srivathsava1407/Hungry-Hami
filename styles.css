@@ -166,14 +166,6 @@ footer > section:last-child {
     margin: 2rem 15rem;
 }
 
-/*.object {
-    width: 5rem;
-    aspect-ratio: 1;
-    border: 3px solid white;
-    border-radius: 30%;
-    cursor: pointer;
-}*/
-
 .object:focus-visible {
     outline: 3px solid white;
     outline-offset: 4px;
