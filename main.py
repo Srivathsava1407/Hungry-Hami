@@ -3,7 +3,10 @@ import random
 import asyncio
 
 from pyscript import web, when
+
 import rules
+
+from js import window
 
 # establish the current rule as None at the start of the game
 current_rule = None
@@ -72,6 +75,8 @@ def choose_object(event):
 
     if current_rule is None or game_over:
         return
+
+    play_pop_sound()
 
     # Finds the button even if an SVG or span inside was clicked:
     button = event.target.closest("button")
@@ -290,3 +295,36 @@ async def turn_hamster_evil(round_number_when_lost):
         # 4. If game hasn't been restarted, trigger the devour animation!
         if round_number == round_number_when_lost and game_over:
             web.page["hamster_image"]._dom_element.classList.add("hamster_devour")
+
+# function to create a pop sound as objects are selected
+audio_ctx = None
+
+def play_pop_sound():
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+
+        if audio_ctx.state == 'suspended':
+            audio_ctx.resume()
+
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+        now = audio_ctx.currentTime
+
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(400, now)
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.04)
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.12)
+
+        gain.gain.setValueAtTime(0.2, now)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 0.12)
+    except Exception as e:
+        print(f"Audio error: {e}")
