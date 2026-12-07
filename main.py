@@ -71,7 +71,7 @@ def start_game(event):
 
 # define the event handler for the object selection click
 def choose_object(event):
-    global current_rule, hearts, correct_selected, selected_item, game_over, round_number
+    global current_rule, hearts, correct_selected, selected_item, game_over, round_number, round_active
 
     if current_rule is None or game_over:
         return
@@ -108,6 +108,11 @@ def choose_object(event):
         web.page["hearts"].textContent = hearts * "❤️"
         if hearts == 0:
             game_over = True
+            round_active = False
+
+            web.page["check"]._dom_element_checked = False
+            show_history()
+
             set_hamster("crazy", "A crazy hamster image jumps onto you")
             web.page["hamster_image"]._dom_element.classList.add("hamster_attack")
             web.page["background"]._dom_element.classList.add("evil_gradient")
