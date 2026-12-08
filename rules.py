@@ -2,13 +2,6 @@ import random
 
 COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
 
-RULES = [
-    {"prompt": "Choose the red object", "correct_color": "red"},
-    {"prompt": "Choose the blue object", "correct_color": "blue"},
-    {"prompt": "Choose the green object", "correct_color": "green"},
-    {"prompt": "Choose the yellow object", "correct_color": "yellow"}
-]
-
 random_color = random.choice(COLORS)
 
 EASY_RULES = [
