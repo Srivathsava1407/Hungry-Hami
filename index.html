@@ -22,52 +22,54 @@
             <h1 class="my-heading font-effect-shadow-multiple">Rule Breaker</h1>
         </header>
 
-        <section id="round-settings">
-            <!-- The difficulty selection button -->
-            <section class="dropdown">
-                <button id="difficulty">Difficulty</button>
-                <div class="content">
-                    <button id="Easy">Easy</button>
-                    <button id="Medium">Medium</button>
-                    <button id="Hard">Hard</button>
+        <main id="screen-menu">
+            <section id="round-settings">
+                <!-- The difficulty selection button -->
+                <section class="dropdown">
+                    <button id="difficulty">Difficulty</button>
+                    <div class="content">
+                        <button id="Easy">Easy</button>
+                        <button id="Medium">Medium</button>
+                        <button id="Hard">Hard</button>
+                    </div>
+                </section>
+
+                <!-- The start button -->
+                <div>
+                    <button id="start-button" class="btn-primary" type="button">Start</button>
+                    <p id="game-rule">Press Start to begin</p>
+                </div>
+            </section>
+        </main>
+
+        <main id="screen-game" hidden>
+            <section>
+                <!-- The history option button -->
+                <div class="show-history-toggle" id="show-history-toggle">
+                    <p>show history</p>
+                    <input type="checkbox" id="check">
+                    <label for="check" class="history-toggle-button"></label>
                 </div>
             </section>
 
-            <!-- The start button -->
-            <div>
-                <button id="start-button" class="btn-primary" type="button">Start</button>
-                <p id="game-rule">Press Start to begin</p>
+            <!--section for projecting objects 
+                The objects should possess variable color, size, shape and number-->
+            <div class="objects" id="objects" hidden></div>
+
+            <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
+
+            <!-- section for displaying lives -->
+            <div class="lives" id="lives" hidden>
+                <p id="hearts"></p>
             </div>
 
-            <!-- The history option button -->
-            <div class="show-history-toggle" id="show-history-toggle">
-                <p>show history</p>
-                <input type="checkbox" id="check">
-                <label for="check" class="history-toggle-button"></label>
-            </div>
-        </section>
-
-        <!--section for projecting objects 
-            The objects should possess variable color, size, shape and number-->
-        <div class="objects" id="objects" hidden></div>
-
-        <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
-
-        <!-- section for displaying lives -->
-        <div class="lives" id="lives" hidden>
-            <p id="hearts"></p>
-        </div>
-
-        <!-- section for diplaying last played objects -->
-        <section class="history" id="history" hidden>
-            <p>History</p>
-            <div id="correct-history-objects">
-                
-            </div>
-            <div id="wrong-history-objects">
-                
-            </div>
-        </section>
+            <!-- section for diplaying last played objects -->
+            <section class="history" id="history" hidden>
+                <p>History</p>
+                <div id="correct-history-objects"></div>
+                <div id="wrong-history-objects"></div>
+            </section>
+        </main>
 
 
         <dialog id="modal-credits" class="chibi-modal">

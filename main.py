@@ -57,6 +57,8 @@ def start_game(event):
     round_objects, matching_count = generate_round(current_rule)
     correct_selected = 0
     show_objects(round_objects)
+    web.page["screen-menu"].hidden = True
+    web.page["screen-game"].hidden = False
     web.page["game-message"].textContent = "Choose an object."
     web.page["objects"].hidden = False
     web.page["lives"].hidden = False
