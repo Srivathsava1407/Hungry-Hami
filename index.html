@@ -18,8 +18,14 @@
         <!-- Animated Chibi Background -->
         <section class="bg-pattern" id="background" aria-hidden="true"></section>
 
+        <!-- Top Utility Bar -->
         <header>
-            <h1 class="my-heading font-effect-shadow-multiple">Rule Breaker</h1>
+            <nav class="top-nav" aria-label="Game utilities">
+                <button id="btn-music" class="chibi-icon-btn" type="button" title="Toggle Music">🎵</button>
+                <h1 class="my-heading font-effect-shadow-multiple">Rule Breaker</h1>
+                <button id="btn-credits" class="chibi-icon-btn" type="button" py-click="open_credits_modal" title="Credits & Info">ℹ️</button>
+            </nav>
+            <p class="title-tagline">Can you keep the hamster happy?</p>
         </header>
 
         <main id="screen-menu">
@@ -93,13 +99,8 @@
                 <!-- Hamster Image -->
                 <img src="hamster_images/hamster_sweet.webp" alt="A cheerful, round hamster with tan and cream fur, dark eyes, and a wide smile. It sits upright with tiny paws near its chest, facing forward in a friendly cartoon style. The background is plain black, creating a simple, playful scene. The overall emotional tone is warm, happy, and welcoming." id="hamster_image">
             </section>
-
-            <section>
-            <button id="btn-credits" class="btn-icon" py-click="open_credits_modal">ℹ️</button>
-            </section>
         </footer>
 
-        <!-- Game Over Screen -->
         <!-- Game Over Screen -->
         <section id="game-over-screen" class="death-screen" hidden>
             <!-- Pulsing heartbeat blood vignette -->
