@@ -39,7 +39,7 @@ body {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.05);
+        transform: scale(1.05) rotate(-1.5deg);
     }
     100% {
         transform: scale(1);
