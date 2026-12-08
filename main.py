@@ -87,7 +87,7 @@ def start_game(event):
 
 # define the event handler for the object selection click
 def choose_object(event):
-    global current_rule, hearts, correct_selected, selected_item, game_over, round_number, round_active
+    global current_rule, hearts, correct_selected, game_over, round_number, round_active
 
     if current_rule is None or game_over:
         return
