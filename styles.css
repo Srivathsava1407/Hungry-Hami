@@ -58,33 +58,6 @@ body {
     z-index: 10;
 }
 
-.chibi-icon-btn {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background-color: #ffffff;
-    border: 2px solid #ffccd5;
-    font-size: 1.35rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #f2a4b2;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    user-select: none;
-}
-
-.chibi-icon-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #f2a4b2;
-    background-color: #fff6f8;
-}
-
-.chibi-icon-btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 0px 0 #f2a4b2; /* Flattens on click */
-}
-
 .evil_gradient {
     z-index: 19;
     background: linear-gradient(
