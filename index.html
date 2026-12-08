@@ -8,6 +8,11 @@
         <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
         <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
         <link rel="stylesheet" href="styles.css">
+        <!-- Minecraft-style 8-bit Pixel Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
         
     </head>
     <body>
@@ -93,6 +98,21 @@
             <button id="btn-credits" class="btn-icon" py-click="open_credits_modal">ℹ️</button>
             </section>
         </footer>
+
+        <!-- "Inside the Belly" Game Over Screen -->
+        <section id="game-over-screen" class="death-screen" hidden>
+            <div class="death-box">
+                <h1 class="death-title">You died!</h1>
+                <p class="death-msg">the hamster ate you.</p>
+                <p class="death-score">Score: <span id="death-score-val">0</span></p>
+
+                <div class="button-group">
+                    <button id="btn-respawn" class="btn" type="button">Respawn</button>
+                    <button id="btn-title" class="btn" type="button">Title screen</button>
+                </div>
+            </div>
+        </section>
+
 
         <script type="py" src="main.py" config="./pyscript.json"></script>
     </body>

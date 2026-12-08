@@ -61,6 +61,7 @@ def start_game(event):
     web.page["objects"].hidden = False
     web.page["lives"].hidden = False
     web.page["hearts"].textContent = hearts * "❤️"
+    web.page["game-over-screen"].hidden = True
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
     web.page["hamster_image"]._dom_element.classList.remove("hamster_attack", "hamster_devour")
@@ -290,19 +291,40 @@ def set_hamster(expression, alt_text):
     image.setAttribute("alt", alt_text)
 
 async def turn_hamster_evil(round_number_when_lost):
-    # 1. Brief pause for the initial crazy hamster jump
+    # 1. Brief pause for the crazy hamster jump
     await asyncio.sleep(5)
 
     # 2. Swap to evil hamster
     if round_number == round_number_when_lost and game_over:
         set_hamster("evil", "An evil hamster staring at you.")
 
-        # 3. Wait 2 seconds while the player stares at the evil grin
+        # 3. Wait 3 seconds while player stares at the evil grin
         await asyncio.sleep(3)
 
-        # 4. If game hasn't been restarted, trigger the devour animation!
+        # 4. Trigger devour animation!
         if round_number == round_number_when_lost and game_over:
             web.page["hamster_image"]._dom_element.classList.add("hamster_devour")
+
+            # 5. Wait for the mouth to fill the screen (2.4s)
+            await asyncio.sleep(2.4)
+
+            if round_number == round_number_when_lost and game_over:
+                # Update the score (e.g. rounds survived)
+                web.page["death-score-val"].textContent = str(max(0, round_number - 1))
+                
+                # Turn off history toggle & reveal the belly death screen
+                web.page["game-over-screen"].hidden = False
+
+@when("click", "#btn-respawn")
+def handle_respawn(event):
+    # Fresh reload like respawning in Minecraft
+    window.location.reload()
+
+@when("click", "#btn-title")
+def handle_title_screen(event):
+    # Reloads back to initial title screen
+    window.location.reload()
+
 
 # function to create a pop sound as objects are selected
 audio_ctx = None

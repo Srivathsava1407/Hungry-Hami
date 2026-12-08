@@ -50,6 +50,111 @@ body {
     }
 }
 
+/* Death Screen */
+.death-screen[hidden] {
+    display: none;
+}
+
+.death-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100; /* Sits on top of the giant hamster mouth */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* "Inside the Belly" - pitch black void with deep organic crimson center */
+    background: radial-gradient(circle at center, #2e0207 0%, #120003 55%, #000000 100%);
+    
+    /* Sudden dramatic blackout fade-in */
+    animation: belly_blackout 0.4s ease-out forwards;
+    user-select: none;
+}
+
+@keyframes belly_blackout {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.death-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* "You died!" title */
+.death-title {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0;
+    letter-spacing: 2px;
+    /* Minecraft-style blocky drop shadow */
+    text-shadow: 4px 4px 0px #3f0000;
+}
+
+/* Sub-message: "the hamster ate you." */
+.death-msg {
+    color: #dddddd;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    margin: 0;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+/* Score counter in Minecraft Gold */
+.death-score {
+    color: #ffff55;
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    margin: 0 0 1rem 0;
+    text-shadow: 2px 2px 0px #3f3f00;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    color: #ffffff;
+    background-color: #4a4a4a;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 0; /* Pure blocky rectangles */
+    text-shadow: 2px 2px 0px #1a1a1a;
+    outline: none;
+
+    /* Beveled pixel edges: light top/left, dark bottom/right, outer black border */
+    border: 2px solid #000000;
+    box-shadow: 
+        inset 2px 2px 0px #828282,
+        inset -2px -2px 0px #242424;
+    transition: background-color 0.05s ease;
+}
+
+/* Minecraft button hover (the classic slate-blue highlight) */
+.btn:hover {
+    background-color: #555f88;
+    color: #ffffa0;
+    box-shadow: 
+        inset 2px 2px 0px #8490c0,
+        inset -2px -2px 0px #2a3148;
+}
+
+/* Pressed button */
+.btn:active {
+    background-color: #383838;
+    box-shadow: 
+        inset 2px 2px 0px #1a1a1a,
+        inset -2px -2px 0px #606060;
+}
+
 #hamster_image {
     height: 15rem;
     width: auto;
