@@ -126,7 +126,7 @@ def choose_object(event):
             game_over = True
             round_active = False
 
-            web.page["check"]._dom_element_checked = False
+            web.page["check"]._dom_element.checked = False
             show_history()
 
             set_hamster("crazy", "A crazy hamster image jumps onto you")
