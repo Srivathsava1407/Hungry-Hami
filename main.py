@@ -290,6 +290,8 @@ def set_hamster(expression, alt_text):
     )
     image.setAttribute("alt", alt_text)
 
+import death_msg
+
 async def turn_hamster_evil(round_number_when_lost):
     # 1. Brief pause for the crazy hamster jump
     await asyncio.sleep(5)
@@ -309,20 +311,18 @@ async def turn_hamster_evil(round_number_when_lost):
             await asyncio.sleep(2.4)
 
             if round_number == round_number_when_lost and game_over:
-                # Update the score (e.g. rounds survived)
+                # Pick a random horror message set
+                scenario = random.choice(death_msg.DEATH_SCENARIOS)
+                web.page["death-title"].textContent = scenario["title"]
+                web.page["death-msg"].textContent = scenario["msg"]
+                web.page["btn-respawn"].textContent = scenario["btn"]
+
+                # Update score and reveal the screen
                 web.page["death-score-val"].textContent = str(max(0, round_number - 1))
-                
-                # Turn off history toggle & reveal the belly death screen
                 web.page["game-over-screen"].hidden = False
 
 @when("click", "#btn-respawn")
 def handle_respawn(event):
-    # Fresh reload like respawning in Minecraft
-    window.location.reload()
-
-@when("click", "#btn-title")
-def handle_title_screen(event):
-    # Reloads back to initial title screen
     window.location.reload()
 
 
@@ -358,3 +358,36 @@ def play_pop_sound():
         osc.stop(now + 0.12)
     except Exception as e:
         print(f"Audio error: {e}")
+
+def play_horror_drone():
+    """Generates an unsettling low-frequency sub-bass drone via Web Audio."""
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+        if audio_ctx.state == "suspended":
+            audio_ctx.resume()
+
+        now = audio_ctx.currentTime
+
+        # Deep sub-bass oscillator (starts at 55Hz, drops to 30Hz)
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+
+        osc.type = "sawtooth"
+        osc.frequency.setValueAtTime(55, now)
+        osc.frequency.exponentialRampToValueAtTime(30, now + 3.0)
+
+        # Swell in and slowly fade out over 4 seconds
+        gain.gain.setValueAtTime(0.01, now)
+        gain.gain.exponentialRampToValueAtTime(0.35, now + 0.1)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 4.0)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 4.0)
+    except Exception as e:
+        print(f"Audio drone error: {e}")

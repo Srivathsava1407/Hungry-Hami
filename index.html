@@ -8,12 +8,10 @@
         <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
         <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
         <link rel="stylesheet" href="styles.css">
-        <!-- Minecraft-style 8-bit Pixel Font -->
+        <!-- Horror Typography -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-        
+        <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Special+Elite&display=swap" rel="stylesheet">        
     </head>
     <body>
 
@@ -99,16 +97,15 @@
             </section>
         </footer>
 
-        <!-- "Inside the Belly" Game Over Screen -->
+        <!-- Game Over Screen -->
         <section id="game-over-screen" class="death-screen" hidden>
             <div class="death-box">
-                <h1 class="death-title">You died!</h1>
-                <p class="death-msg">the hamster ate you.</p>
+                <h1 id="death-title" class="death-title">CONSUMED</h1>
+                <p id="death-msg" class="death-msg">the hamster ate you.</p>
                 <p class="death-score">Score: <span id="death-score-val">0</span></p>
 
                 <div class="button-group">
-                    <button id="btn-respawn" class="btn" type="button">Respawn</button>
-                    <button id="btn-title" class="btn" type="button">Title screen</button>
+                    <button id="btn-respawn" class="btn" type="button">BEG FOR MERCY</button>
                 </div>
             </div>
         </section>
