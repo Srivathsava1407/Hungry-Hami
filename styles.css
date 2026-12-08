@@ -412,6 +412,7 @@ header {
 /* Optional: slightly soften the background when muted */
 .chibi-icon-btn.is-muted {
     background-color: #fff0f3;
+    opacity: 0.6;
 }
 
 /* ==========================================================================
