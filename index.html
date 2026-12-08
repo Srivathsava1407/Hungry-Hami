@@ -29,21 +29,23 @@
         </header>
 
         <main id="screen-menu">
-            <section id="round-settings">
-                <!-- The difficulty selection button -->
-                <section class="dropdown">
-                    <button id="difficulty">Difficulty</button>
-                    <div class="content">
-                        <button id="Easy">Easy</button>
-                        <button id="Medium">Medium</button>
-                        <button id="Hard">Hard</button>
+            <section id="round-settings" class="control-deck">
+                <!-- 1. Difficulty Segmented Selector -->
+                <div class="deck-section">
+                    <span class="deck-label">DIFFICULTY</span>
+                    <div class="difficulty-pills" id="difficulty-group">
+                        <button id="Easy" class="diff-pill is-selected" type="button">Easy</button>
+                        <button id="Medium" class="diff-pill" type="button">Medium</button>
+                        <button id="Hard" class="diff-pill" type="button">Hard</button>
                     </div>
-                </section>
+                </div>
 
-                <!-- The start button -->
-                <div>
-                    <button id="start-button" class="btn-primary" type="button">Start</button>
-                    <p id="game-rule">Press Start to begin</p>
+                <!-- 2. Big Play Button & Status Prompt -->
+                <div class="deck-section">
+                    <button id="start-button" class="btn-primary btn-start-game" type="button">
+                        <span>▶</span> PLAY GAME !
+                    </button>
+                    <p id="game-rule">Pick your challenge & start!</p>
                 </div>
             </section>
         </main>

@@ -559,35 +559,123 @@ input:checked + .history-toggle-button::before {
     border-radius: 25%;
 }
 
+/* ==========================================================================
+    Unified Control Deck (Menu Screen)
+   ========================================================================== */
+#round-settings {
+    width: 90%;
+    max-width: 28rem;
+    margin: 1.5rem auto;
+    padding: 1.75rem 1.5rem;
 
-/* difficulty section styling */
-.dropdown {
-    display: inline-block;
-}
+    /* Frosted white card background */
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
 
-.dropdown button {
-    background-color: rgb(212, 212, 212);
-    padding: 10px 15px;
-    border: none;
-    cursor: pointer;
-}
+    /* Rounded chibi pill container with 3D depth */
+    border: 2px solid #ffccd5;
+    border-radius: 28px;
+    box-shadow: 
+        0 8px 0 #f2a4b2,
+        0 14px 28px rgba(242, 164, 178, 0.25);
 
-#difficulty {
-    background-color: rgb(177, 177, 177);
-}
-
-.dropdown .content {
-    flex-direction: column;
-    max-width: 100px;
-    display: none;
-}
-
-.dropdown:hover .content {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    box-sizing: border-box;
 }
 
-.content button:hover {
-    background-color: rgb(177, 177, 177);
+.deck-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+/* Category Label ("DIFFICULTY") */
+.deck-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #8c5360;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+/* ==========================================================================
+    Segmented Difficulty Pills
+   ========================================================================== */
+.difficulty-pills {
+    display: flex;
+    width: 100%;
+    background-color: #fff0f3;
+    padding: 5px;
+    border-radius: 9999px;
+    border: 2px solid #ffccd5;
+    box-sizing: border-box;
+    gap: 6px;
+}
+
+.diff-pill {
+    flex: 1;
+    padding: 0.65rem 0.5rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: #a06b78;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    text-align: center;
+}
+
+.diff-pill:hover:not(.is-selected) {
+    background-color: rgba(255, 141, 161, 0.2);
+    color: #d84a6b;
+    transform: translateY(-1px);
+}
+
+/* Active Selected State (Candy Pink Pill with 3D lift) */
+.diff-pill.is-selected {
+    background-color: #ff8da1;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #d8687c;
+    transform: translateY(-1px);
+}
+
+.diff-pill:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 transparent;
+}
+
+/* ==========================================================================
+    Play Game Button
+   ========================================================================== */
+.btn-start-game {
+    width: 100%;
+    max-width: 18rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.9rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+#game-rule {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #b07583;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .history[hidden] {

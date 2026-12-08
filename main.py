@@ -17,21 +17,34 @@ round_objects = []
 matching_count = 0
 correct_selected = 0
 round_number = 0
-selected_difficulty = None
+selected_difficulty = "Easy"
 round_active = False
 game_over = False
 
-
-# define event handler for difficulty selection click
-@when("click", ".content")
+current_rule = random.choice(rules.EASY_RULES)
+@when("click", ".difficulty-pills")
 def choose_difficulty(event):
     global current_rule, selected_difficulty, round_active
 
-    selected_difficulty = event.target.getAttribute("id")
+    # Get the clicked button (or closest button if an inner span was clicked)
+    clicked_btn = event.target.closest("button")
+    if not clicked_btn:
+        return
+
+    difficulty_id = clicked_btn.getAttribute("id")
+    if difficulty_id not in ["Easy", "Medium", "Hard"]:
+        return
+
+    selected_difficulty = difficulty_id
     round_active = False
 
-    web.page["difficulty"].textContent = selected_difficulty
+    # Visual toggle: Remove 'is-selected' from all 3, then add to the clicked one
+    for pill_id in ["Easy", "Medium", "Hard"]:
+        web.page[pill_id]._dom_element.classList.remove("is-selected")
+    
+    clicked_btn.classList.add("is-selected")
 
+    # Pick the rule for the selected tier
     if selected_difficulty == "Easy":
         current_rule = random.choice(rules.EASY_RULES)
     elif selected_difficulty == "Medium":
