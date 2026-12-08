@@ -436,7 +436,7 @@ footer {
     z-index: 20;
 }
 
-#modal-credits {
+.chibi-modal {
     border-radius: 10%;
     background-color: #f2eeea;
     border-color: rgba(255, 182, 193, 0.45);
