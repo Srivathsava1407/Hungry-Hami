@@ -125,7 +125,7 @@ def choose_object(event):
 # code to create random selection of objects according to current_rule
 COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
 SIZES = ["small", "big"]
-OBJECT_COUNT = 15
+OBJECT_COUNT = 18
 SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 
 def matches_rule(item, rule):
@@ -311,6 +311,8 @@ async def turn_hamster_evil(round_number_when_lost):
             await asyncio.sleep(2.4)
 
             if round_number == round_number_when_lost and game_over:
+                play_horror_drone()
+
                 # Pick a random horror message set
                 scenario = random.choice(death_msg.DEATH_SCENARIOS)
                 web.page["death-title"].textContent = scenario["title"]
