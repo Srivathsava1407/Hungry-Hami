@@ -352,7 +352,7 @@ header {
 }
 
 /* ==========================================================================
-   Chibi Icon Buttons (Shared Typography & Color)
+    Chibi Icon Buttons (Shared Typography & Color)
    ========================================================================== */
 .chibi-icon-btn {
     width: 3rem;
@@ -434,12 +434,6 @@ footer {
     bottom: 0;
     left: 0;
     z-index: 20;
-}
-
-footer > section:last-child {
-    position: fixed;
-    bottom: 0;
-    right: 0;
 }
 
 #modal-credits {
