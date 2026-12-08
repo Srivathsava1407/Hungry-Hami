@@ -98,17 +98,22 @@
         </footer>
 
         <!-- Game Over Screen -->
+        <!-- Game Over Screen -->
         <section id="game-over-screen" class="death-screen" hidden>
-            <div class="death-box">
-                <h1 id="death-title" class="death-title">CONSUMED</h1>
-                <p id="death-msg" class="death-msg">the hamster ate you.</p>
-                <p class="death-score">Score: <span id="death-score-val">0</span></p>
+            <!-- Pulsing heartbeat blood vignette -->
+            <div class="horror-vignette"></div>
 
-                <div class="button-group">
-                    <button id="btn-respawn" class="btn" type="button">BEG FOR MERCY</button>
+            <div class="death-box">
+                <h1 id="death-title" class="horror-title">CONSUMED</h1>
+                <p id="death-msg" class="horror-subtext">the hamster ate you.</p>
+                <p class="horror-rounds">Score: <span id="death-score-val">0</span></p>
+
+                <div class="horror-button-group">
+                    <button id="btn-respawn" class="horror-btn" type="button">BEG FOR MERCY</button>
                 </div>
             </div>
         </section>
+
 
 
         <script type="py" src="main.py" config="./pyscript.json"></script>
