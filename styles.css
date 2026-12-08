@@ -351,6 +351,79 @@ header {
         0 6px 12px rgba(242, 164, 178, 0.25);
 }
 
+/* ==========================================================================
+   Chibi Icon Buttons (Shared Typography & Color)
+   ========================================================================== */
+.chibi-icon-btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #ffccd5;
+    
+    /* Shared icon color and typography */
+    color: #e85d75;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Needed to anchor the ::after slash */
+    cursor: pointer;
+    box-shadow: 0 4px 0 #f2a4b2;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    user-select: none;
+}
+
+.chibi-icon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #f2a4b2;
+    background-color: #fff6f8;
+}
+
+.chibi-icon-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0 #f2a4b2;
+}
+
+/* ==========================================================================
+    Single Cross Line on Disabled / Muted Music Button
+   ========================================================================== */
+.chibi-icon-btn.is-muted::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    
+    /* Slash dimensions */
+    width: 65%;          /* Stretches across the glyph */
+    height: 3px;         /* Thickness of the line */
+    background-color: currentColor; /* Matches the exact same color as the icon! */
+    border-radius: 999px;
+    
+    /* Centers the line and rotates it diagonally */
+    transform: translate(-50%, -50%) rotate(-45deg);
+    pointer-events: none;
+}
+
+/* Optional: slightly soften the background when muted */
+.chibi-icon-btn.is-muted {
+    background-color: #fff0f3;
+}
+
+/* ==========================================================================
+    Floating Credits Button (Bottom-Right Anchor)
+   ========================================================================== */
+.btn-floating-credits {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 20;
+}
+
 footer {
     position: static;
 }

@@ -408,3 +408,25 @@ def play_horror_drone():
         osc.stop(now + 4.0)
     except Exception as e:
         print(f"Audio drone error: {e}")
+
+# Track music state
+music_enabled = True
+
+@when("click", "#btn-music")
+def toggle_music(event):
+    global music_enabled
+    music_enabled = not music_enabled
+    
+    btn = web.page["btn-music"]._dom_element
+    if music_enabled:
+        btn.classList.remove("is-muted")
+        btn.setAttribute("title", "Mute Music")
+        # resume_background_music()
+    else:
+        btn.classList.add("is-muted")
+        btn.setAttribute("title", "Unmute Music")
+        # pause_background_music()
+
+def open_instructions_modal(event):
+    modal = web.page["modal-instructions"]._dom_element
+    modal.showModal()
