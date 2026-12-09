@@ -60,7 +60,7 @@ def start_game(event):
     round_number += 1
     hearts = 5
     game_over = False
-    set_hamster("sweet", "A cheerful hamster idle")
+    set_Hami("sweet", "A cheerful Hami idle")
     round_objects, matching_count = generate_round(current_rule)
     correct_selected = 0
     show_objects(round_objects)
@@ -72,7 +72,7 @@ def start_game(event):
     web.page["game-over-screen"].hidden = True
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
-    web.page["hamster_image"]._dom_element.classList.remove("hamster_attack", "hamster_devour")
+    web.page["Hami_image"]._dom_element.classList.remove("Hami_attack", "Hami_devour")
     web.page["background"]._dom_element.classList.remove("evil_gradient")
 
     round_active = True
@@ -105,7 +105,7 @@ def choose_object(event):
         web.page["game-message"].textContent = "Correct!"
         correct_selected += 1
         button.disabled = True
-        set_hamster("sweet", "A sweet hamster idle")
+        set_Hami("sweet", "A sweet Hami idle")
         if correct_selected == matching_count:
             web.page["game-message"].textContent = "You Win!"
             current_rule = None
@@ -113,7 +113,7 @@ def choose_object(event):
         web.page["game-message"].textContent = "Not that one. Try again"
         button.disabled = True
         hearts -= 1
-        set_hamster("worried", "A worried hamster image")
+        set_Hami("worried", "A worried Hami image")
         web.page["hearts"].textContent = hearts * "❤️"
         if hearts == 0:
             game_over = True
@@ -122,10 +122,10 @@ def choose_object(event):
             web.page["check"]._dom_element.checked = False
             show_history()
 
-            set_hamster("crazy", "A crazy hamster image jumps onto you")
-            web.page["hamster_image"]._dom_element.classList.add("hamster_attack")
+            set_Hami("crazy", "A crazy Hami image jumps onto you")
+            web.page["Hami_image"]._dom_element.classList.add("Hami_attack")
             web.page["background"]._dom_element.classList.add("evil_gradient")
-            asyncio.create_task(turn_hamster_evil(round_number))
+            asyncio.create_task(turn_Hami_evil(round_number))
             web.page["game-message"].textContent = "You Lose!"
 
     history_inventory(is_correct, button)
@@ -289,9 +289,9 @@ def open_credits_modal(event=None):
     if modal:
         modal.showModal()
 
-# function to define the hamster expression 
-def set_hamster(expression, alt_text):
-    image = web.page["hamster_image"]._dom_element
+# function to define the Hami expression 
+def set_Hami(expression, alt_text):
+    image = web.page["Hami_image"]._dom_element
     image.setAttribute(
         "src",
         f"hamster_images/hamster_{expression}.webp"
@@ -300,20 +300,20 @@ def set_hamster(expression, alt_text):
 
 import death_msg
 
-async def turn_hamster_evil(round_number_when_lost):
-    # 1. Brief pause for the crazy hamster jump
+async def turn_Hami_evil(round_number_when_lost):
+    # 1. Brief pause for the crazy Hami jump
     await asyncio.sleep(5)
 
-    # 2. Swap to evil hamster
+    # 2. Swap to evil Hami
     if round_number == round_number_when_lost and game_over:
-        set_hamster("evil", "An evil hamster staring at you.")
+        set_Hami("evil", "An evil Hami staring at you.")
 
         # 3. Wait 3 seconds while player stares at the evil grin
         await asyncio.sleep(3)
 
         # 4. Trigger devour animation!
         if round_number == round_number_when_lost and game_over:
-            web.page["hamster_image"]._dom_element.classList.add("hamster_devour")
+            web.page["Hami_image"]._dom_element.classList.add("Hami_devour")
 
             # 5. Wait for the mouth to fill the screen (2.4s)
             await asyncio.sleep(2.4)

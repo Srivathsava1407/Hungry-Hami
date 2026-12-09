@@ -211,14 +211,14 @@ body {
     border-color: #772222;
 }
 
-#hamster_image {
+#Hami_image {
     height: 15rem;
     width: auto;
     max-width: 90vw;
     object-fit: contain;
 }
 
-.hamster_attack {
+.Hami_attack {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -227,7 +227,7 @@ body {
     width: auto;
 }
 
-.hamster_devour {
+.Hami_devour {
     /* anchors expansion directly onto mouth*/
     transform-origin: 50% 46%;
     animation: devour_player 2.5s cubic-bezier(0.5, 0, 0.75, 0) forwards;
@@ -402,7 +402,7 @@ footer {
     position: static;
 }
 
-#hamster_display_section {
+#Hami_display_section {
     position: fixed;
     bottom: 0;
     left: 0;
