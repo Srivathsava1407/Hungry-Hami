@@ -21,7 +21,7 @@ selected_difficulty = "Easy"
 round_active = False
 game_over = False
 
-current_rule = random.choice(rules.EASY_RULES)
+current_rule = rules.get_rule("Easy")
 @when("click", ".difficulty-pills")
 def choose_difficulty(event):
     global current_rule, selected_difficulty, round_active
@@ -45,12 +45,7 @@ def choose_difficulty(event):
     clicked_btn.classList.add("is-selected")
 
     # Pick the rule for the selected tier
-    if selected_difficulty == "Easy":
-        current_rule = random.choice(rules.EASY_RULES)
-    elif selected_difficulty == "Medium":
-        current_rule = random.choice(rules.MEDIUM_RULES)
-    elif selected_difficulty == "Hard":
-        current_rule = random.choice(rules.HARD_RULES)
+    current_rule = rules.get_rule(selected_difficulty)
 
     show_history()
 
@@ -59,9 +54,8 @@ def choose_difficulty(event):
 def start_game(event):
     global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
 
-    if current_rule == None:
-        web.page["game-message"].textContent = "Please pick a difficulty first!"
-        return
+    # Generate a fresh rule for this round
+    current_rule = rules.get_rule(selected_difficulty)
 
     round_number += 1
     hearts = 5
@@ -72,7 +66,6 @@ def start_game(event):
     show_objects(round_objects)
     web.page["screen-menu"].hidden = True
     web.page["screen-game"].hidden = False
-    web.page["game-message"].textContent = "Choose an object."
     web.page["objects"].hidden = False
     web.page["lives"].hidden = False
     web.page["hearts"].textContent = hearts * "❤️"
