@@ -1,54 +1,74 @@
 import random
 
-COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
+# Mapping hex colors used in the SVG/canvas to player-friendly names
+COLOR_NAMES = {
+    "#FF746C": "red",
+    "#9FDDD0": "mint",
+    "#B5DAED": "blue",
+    "#FFDC82": "yellow",
+    "#A290B7": "purple",
+}
 
-random_color = random.choice(COLORS)
+COLORS = list(COLOR_NAMES.keys())
 
-EASY_RULES = [
-    {
-        "prompt": f"Choose the {random_color} objects",
-        "conditions": [{"attribute": "color", "value": random_color}],
-    },
-    {
-        "prompt": "Choose the small objects",
-        "conditions": [{"attribute": "size", "value": "small"}],
-    },
-    {
-        "prompt": "Choose the big objects",
-        "conditions": [{"attribute": "size", "value": "big"}],
-    }
-]
 
-MEDIUM_RULES = [
-    {
-        "prompt": f"Choose the small {random_color} objects",
-        "conditions": [
-            {"attribute": "size", "value": "small"},
-            {"attribute": "color", "value": random_color}
-        ]
-    },
-    {
-        "prompt": f"Choose the big {random_color} objects",
-        "conditions": [
-            {"attribute": "size", "value": "big"},
-            {"attribute": "color", "value": random_color}
-        ]
-    }
-]
+def get_rule(difficulty="Easy"):
+    """
+    Generates a fresh rule dictionary with matching condition values
+    and player-friendly prompts every time a round starts.
+    """
+    hex_color, color_name = random.choice(list(COLOR_NAMES.items()))
 
-HARD_RULES = [
-    {
-        "prompt": "Choose the big objects with even numbers",
-        "conditions": [
-            {"attribute": "size", "value": "big"},
-            {"attribute": "number", "operator": "even"}
-        ]
-    },
-    {
-        "prompt": "Choose the small objects with even numbers",
-        "conditions": [
-            {"attribute": "size", "value": "small"},
-            {"attribute": "number", "operator": "even"}
-        ]
-    }
-]
+    if difficulty == "Easy":
+        return random.choice([
+            {
+                "prompt": f"Choose the {color_name} objects",
+                "conditions": [{"attribute": "color", "value": hex_color}],
+            },
+            {
+                "prompt": "Choose the small objects",
+                "conditions": [{"attribute": "size", "value": "small"}],
+            },
+            {
+                "prompt": "Choose the big objects",
+                "conditions": [{"attribute": "size", "value": "big"}],
+            },
+        ])
+
+    elif difficulty == "Medium":
+        return random.choice([
+            {
+                "prompt": f"Choose the small {color_name} objects",
+                "conditions": [
+                    {"attribute": "size", "value": "small"},
+                    {"attribute": "color", "value": hex_color},
+                ],
+            },
+            {
+                "prompt": f"Choose the big {color_name} objects",
+                "conditions": [
+                    {"attribute": "size", "value": "big"},
+                    {"attribute": "color", "value": hex_color},
+                ],
+            },
+        ])
+
+    elif difficulty == "Hard":
+        return random.choice([
+            {
+                "prompt": "Choose the big objects with even numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "big"},
+                    {"attribute": "number", "operator": "even"},
+                ],
+            },
+            {
+                "prompt": "Choose the small objects with even numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "small"},
+                    {"attribute": "number", "operator": "even"},
+                ],
+            },
+        ])
+
+    return None
