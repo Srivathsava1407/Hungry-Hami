@@ -3,68 +3,81 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Rule Breaker</title>
+        <title>Hungry Hami</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rancho&effect=shadow-multiple">
         <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
         <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
         <link rel="stylesheet" href="styles.css">
-        
+        <!-- Horror Typography -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Special+Elite&display=swap" rel="stylesheet">        
     </head>
     <body>
 
         <!-- Animated Chibi Background -->
-        <section class="bg-pattern" aria-hidden="true"></section>
+        <section class="bg-pattern" id="background" aria-hidden="true"></section>
 
+        <!-- Top Utility Bar -->
         <header>
-            <h1 class="my-heading font-effect-shadow-multiple">Rule Breaker</h1>
+            <nav class="top-nav" aria-label="Game utilities">
+                <button id="btn-music" class="chibi-icon-btn" type="button" title="Toggle Music">♪</button>
+                <h1 class="my-heading font-effect-shadow-multiple interactive">Hungry Hami</h1>
+                <button id="btn-instructions" class="chibi-icon-btn" type="button" py-click="open_instructions_modal" title="How to Play">?</button>
+            </nav>
+            <p class="title-tagline interactive">Can you keep hami happy?</p>
         </header>
 
-        <section id="round-settings">
-            <!-- The difficulty selection button -->
-            <section class="dropdown">
-                <button id="difficulty">Difficulty</button>
-                <div class="content">
-                    <button id="Easy">Easy</button>
-                    <button id="Medium">Medium</button>
-                    <button id="Hard">Hard</button>
+        <main id="screen-menu">
+            <section id="round-settings" class="control-deck">
+                <!-- 1. Difficulty Segmented Selector -->
+                <div class="deck-section">
+                    <span class="deck-label">DIFFICULTY</span>
+                    <div class="difficulty-pills" id="difficulty-group">
+                        <button id="Easy" class="diff-pill is-selected" type="button">Easy</button>
+                        <button id="Medium" class="diff-pill" type="button">Medium</button>
+                        <button id="Hard" class="diff-pill" type="button">Hard</button>
+                    </div>
+                </div>
+
+                <!-- 2. Big Play Button & Status Prompt -->
+                <div class="deck-section">
+                    <button id="start-button" class="btn-primary btn-start-game" type="button">
+                        <span>▶</span> PLAY GAME !
+                    </button>
+                    <p id="game-rule">Pick your challenge & start!</p>
+                </div>
+            </section>
+        </main>
+
+        <main id="screen-game" hidden>
+            <section>
+                <!-- The history option button -->
+                <div class="show-history-toggle" id="show-history-toggle">
+                    <p>show history</p>
+                    <input type="checkbox" id="check">
+                    <label for="check" class="history-toggle-button"></label>
                 </div>
             </section>
 
-            <!-- The start button -->
-            <div>
-                <button id="start-button" class="btn-primary" type="button">Start</button>
-                <p id="game-rule">Press Start to begin</p>
+            <!--section for projecting objects 
+                The objects should possess variable color, size, shape and number-->
+            <div class="objects" id="objects" hidden></div>
+
+            <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
+
+            <!-- section for displaying lives -->
+            <div class="lives" id="lives" hidden>
+                <p id="hearts"></p>
             </div>
 
-            <!-- The history option button -->
-            <div class="show-history-toggle" id="show-history-toggle">
-                <p>show history</p>
-                <input type="checkbox" id="check">
-                <label for="check" class="history-toggle-button"></label>
-            </div>
-        </section>
-
-        <!--section for projecting objects 
-            The objects should possess variable color, size, shape and number-->
-        <div class="objects" id="objects" hidden></div>
-
-        <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
-
-        <!-- section for displaying lives -->
-        <div class="lives" id="lives" hidden>
-            <p id="hearts"></p>
-        </div>
-
-        <!-- section for diplaying last played objects -->
-        <section class="history" id="history" hidden>
-            <p>History</p>
-            <div id="correct-history-objects">
-                
-            </div>
-            <div id="wrong-history-objects">
-                
-            </div>
-        </section>
+            <!-- section for diplaying last played objects -->
+            <section class="history" id="history" hidden>
+                <p>History</p>
+                <div id="correct-history-objects"></div>
+                <div id="wrong-history-objects"></div>
+            </section>
+        </main>
 
 
         <dialog id="modal-credits" class="chibi-modal">
@@ -84,15 +97,45 @@
 
 
         <footer>
-            <section id="hamster_display_section">
-                <!-- Hamster Image -->
-                <img src="hamster_images/hamster_sweet.webp" alt="A cheerful, round hamster with tan and cream fur, dark eyes, and a wide smile. It sits upright with tiny paws near its chest, facing forward in a friendly cartoon style. The background is plain black, creating a simple, playful scene. The overall emotional tone is warm, happy, and welcoming." id="hamster_image">
-            </section>
-
-            <section>
-            <button id="btn-credits" class="btn-icon" py-click="open_credits_modal">ℹ️</button>
+            <!-- Hami Image -->
+            <section id="Hami_display_section">
+                <img src="hamster_images/hamster_sweet.webp" id="Hami_image">
             </section>
         </footer>
+
+        <!-- Game Over Screen -->
+        <section id="game-over-screen" class="death-screen" hidden>
+            <!-- Pulsing heartbeat blood vignette -->
+            <div class="horror-vignette"></div>
+
+            <div class="death-box">
+                <h1 id="death-title" class="horror-title">CONSUMED</h1>
+                <p id="death-msg" class="horror-subtext">the Hami ate you.</p>
+                <p class="horror-rounds">Score: <span id="death-score-val">0</span></p>
+
+                <div class="horror-button-group">
+                    <button id="btn-respawn" class="horror-btn" type="button">BEG FOR MERCY</button>
+                </div>
+            </div>
+        </section>
+
+        <button id="btn-credits" class="chibi-icon-btn btn-floating-credits" type="button" py-click="open_credits_modal" title="Credits & Info">i</button>
+
+        <!-- Instructions Modal (styled like your credits modal) -->
+        <dialog id="modal-instructions" class="chibi-modal">
+            <div class="modal-content">
+                <h2>How to Play</h2>
+                <p>Follow the rule displayed at the bottom of the screen.</p>
+                <ul>
+                    <li>Click objects that match the Hami's rule.</li>
+                    <li>Don't break the rule, or the Hami loses patience!</li>
+                    <li>You have 5 lives before disaster strikes.</li>
+                </ul>
+                <form method="dialog">
+                    <button class="btn-secondary">Got it!</button>
+                </form>
+            </div>
+        </dialog>
 
         <script type="py" src="main.py" config="./pyscript.json"></script>
     </body>

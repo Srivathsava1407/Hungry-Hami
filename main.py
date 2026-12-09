@@ -1,7 +1,12 @@
 import random
 
+import asyncio
+
 from pyscript import web, when
+
 import rules
+
+from js import window
 
 # establish the current rule as None at the start of the game
 current_rule = None
@@ -11,57 +16,76 @@ hearts = 5
 round_objects = []
 matching_count = 0
 correct_selected = 0
-selected_difficulty = None
+round_number = 0
+selected_difficulty = "Easy"
 round_active = False
 game_over = False
 
-
-# define event handler for difficulty selection click
-@when("click", ".content")
+current_rule = rules.get_rule("Easy")
+@when("click", ".difficulty-pills")
 def choose_difficulty(event):
     global current_rule, selected_difficulty, round_active
 
-    selected_difficulty = event.target.getAttribute("id")
+    # Get the clicked button (or closest button if an inner span was clicked)
+    clicked_btn = event.target.closest("button")
+    if not clicked_btn:
+        return
+
+    difficulty_id = clicked_btn.getAttribute("id")
+    if difficulty_id not in ["Easy", "Medium", "Hard"]:
+        return
+
+    selected_difficulty = difficulty_id
     round_active = False
 
-    web.page["difficulty"].textContent = selected_difficulty
+    # Visual toggle: Remove 'is-selected' from all 3, then add to the clicked one
+    for pill_id in ["Easy", "Medium", "Hard"]:
+        web.page[pill_id]._dom_element.classList.remove("is-selected")
+    
+    clicked_btn.classList.add("is-selected")
 
-    if selected_difficulty == "Easy":
-        current_rule = random.choice(rules.EASY_RULES)
-    elif selected_difficulty == "Medium":
-        current_rule = random.choice(rules.MEDIUM_RULES)
-    elif selected_difficulty == "Hard":
-        current_rule = random.choice(rules.HARD_RULES)
+    # Pick the rule for the selected tier
+    current_rule = rules.get_rule(selected_difficulty)
 
     show_history()
 
 # define the event handler for the start button click
 @when("click", "#start-button")
 def start_game(event):
-    global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over
+    global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
 
+    # Generate a fresh rule for this round
+    current_rule = rules.get_rule(selected_difficulty)
+
+    round_number += 1
     hearts = 5
     game_over = False
-    set_hamster("sweet", "A cheerful hamster idle")
+    set_Hami("sweet", "A cheerful Hami idle")
     round_objects, matching_count = generate_round(current_rule)
     correct_selected = 0
     show_objects(round_objects)
-    web.page["game-message"].textContent = "Choose an object."
+    web.page["screen-menu"].hidden = True
+    web.page["screen-game"].hidden = False
     web.page["objects"].hidden = False
     web.page["lives"].hidden = False
     web.page["hearts"].textContent = hearts * "❤️"
+    web.page["game-over-screen"].hidden = True
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
+    web.page["Hami_image"]._dom_element.classList.remove("Hami_attack", "Hami_devour")
+    web.page["background"]._dom_element.classList.remove("evil_gradient")
 
     round_active = True
     show_history()
 
 # define the event handler for the object selection click
 def choose_object(event):
-    global current_rule, hearts, correct_selected, selected_item, game_over
+    global current_rule, hearts, correct_selected, game_over, round_number, round_active
 
     if current_rule is None or game_over:
         return
+
+    play_pop_sound()
 
     # Finds the button even if an SVG or span inside was clicked:
     button = event.target.closest("button")
@@ -81,7 +105,7 @@ def choose_object(event):
         web.page["game-message"].textContent = "Correct!"
         correct_selected += 1
         button.disabled = True
-        set_hamster("sweet", "A sweet hamster idle")
+        set_Hami("sweet", "A sweet Hami idle")
         if correct_selected == matching_count:
             web.page["game-message"].textContent = "You Win!"
             current_rule = None
@@ -89,12 +113,19 @@ def choose_object(event):
         web.page["game-message"].textContent = "Not that one. Try again"
         button.disabled = True
         hearts -= 1
-        set_hamster("worried", "A worried hamster image")
+        set_Hami("worried", "A worried Hami image")
         web.page["hearts"].textContent = hearts * "❤️"
         if hearts == 0:
             game_over = True
-            set_hamster("crazy", "A crazy hamster image jumps onto you")
-            web.page["hamster_image"]._dom_element.classList.add("hamster_attack")
+            round_active = False
+
+            web.page["check"]._dom_element.checked = False
+            show_history()
+
+            set_Hami("crazy", "A crazy Hami image jumps onto you")
+            web.page["Hami_image"]._dom_element.classList.add("Hami_attack")
+            web.page["background"]._dom_element.classList.add("evil_gradient")
+            asyncio.create_task(turn_Hami_evil(round_number))
             web.page["game-message"].textContent = "You Lose!"
 
     history_inventory(is_correct, button)
@@ -102,7 +133,7 @@ def choose_object(event):
 # code to create random selection of objects according to current_rule
 COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
 SIZES = ["small", "big"]
-OBJECT_COUNT = 15
+OBJECT_COUNT = 18
 SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 
 def matches_rule(item, rule):
@@ -202,6 +233,9 @@ def show_objects(items):
         button.style["color"] = item["color"]
         button._dom_element.setAttribute("data-index", str(index))
 
+        # Each object appears 0.05 seconds after the previous one
+        button.style["animation-delay"] = f"{index * 0.05}s"
+
         button.innerHTML = f"""
             <svg class="shape-svg" viewBox="0 0 576 576" aria-hidden="true">
                 <use href="{svg_path}#shape"></use>
@@ -221,8 +255,13 @@ def history_inventory(is_correct, clicked_button):
     )
     destination = web.page[destination_id]
 
-    clicked_button.disabled = True
-    destination._dom_element.appendChild(clicked_button)
+    # 1. Create a copy of the button for the history drawer
+    history_copy = clicked_button.cloneNode(True)
+    history_copy.disabled = True
+    destination._dom_element.appendChild(history_copy)
+
+    # 2. Hide the original button in the main grid so its space stays reserved
+    clicked_button.classList.add("is-hidden")
 
 # function to check the display condition for the history section
 def show_history():
@@ -250,11 +289,137 @@ def open_credits_modal(event=None):
     if modal:
         modal.showModal()
 
-# function to define the hamster expression 
-def set_hamster(expression, alt_text):
-    image = web.page["hamster_image"]._dom_element
+# function to define the Hami expression 
+def set_Hami(expression, alt_text):
+    image = web.page["Hami_image"]._dom_element
     image.setAttribute(
         "src",
         f"hamster_images/hamster_{expression}.webp"
     )
-    image.setAttribute("all", alt_text)
+    image.setAttribute("alt", alt_text)
+
+import death_msg
+
+async def turn_Hami_evil(round_number_when_lost):
+    # 1. Brief pause for the crazy Hami jump
+    await asyncio.sleep(5)
+
+    # 2. Swap to evil Hami
+    if round_number == round_number_when_lost and game_over:
+        set_Hami("evil", "An evil Hami staring at you.")
+
+        # 3. Wait 3 seconds while player stares at the evil grin
+        await asyncio.sleep(3)
+
+        # 4. Trigger devour animation!
+        if round_number == round_number_when_lost and game_over:
+            web.page["Hami_image"]._dom_element.classList.add("Hami_devour")
+
+            # 5. Wait for the mouth to fill the screen (2.4s)
+            await asyncio.sleep(2.4)
+
+            if round_number == round_number_when_lost and game_over:
+                play_horror_drone()
+
+                # Pick a random horror message set
+                scenario = random.choice(death_msg.DEATH_SCENARIOS)
+                web.page["death-title"].textContent = scenario["title"]
+                web.page["death-msg"].textContent = scenario["msg"]
+                web.page["btn-respawn"].textContent = scenario["btn"]
+
+                # Update score and reveal the screen
+                web.page["death-score-val"].textContent = str(max(0, round_number - 1))
+                web.page["game-over-screen"].hidden = False
+
+@when("click", "#btn-respawn")
+def handle_respawn(event):
+    window.location.reload()
+
+
+# function to create a pop sound as objects are selected
+audio_ctx = None
+
+def play_pop_sound():
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+
+        if audio_ctx.state == 'suspended':
+            audio_ctx.resume()
+
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+        now = audio_ctx.currentTime
+
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(400, now)
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.04)
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.12)
+
+        gain.gain.setValueAtTime(0.2, now)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 0.12)
+    except Exception as e:
+        print(f"Audio error: {e}")
+
+def play_horror_drone():
+    """Generates an unsettling low-frequency sub-bass drone via Web Audio."""
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+        if audio_ctx.state == "suspended":
+            audio_ctx.resume()
+
+        now = audio_ctx.currentTime
+
+        # Deep sub-bass oscillator (starts at 55Hz, drops to 30Hz)
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+
+        osc.type = "sawtooth"
+        osc.frequency.setValueAtTime(55, now)
+        osc.frequency.exponentialRampToValueAtTime(30, now + 3.0)
+
+        # Swell in and slowly fade out over 4 seconds
+        gain.gain.setValueAtTime(0.01, now)
+        gain.gain.exponentialRampToValueAtTime(0.35, now + 0.1)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 4.0)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 4.0)
+    except Exception as e:
+        print(f"Audio drone error: {e}")
+
+# Track music state
+music_enabled = True
+
+@when("click", "#btn-music")
+def toggle_music(event):
+    global music_enabled
+    music_enabled = not music_enabled
+    
+    btn = web.page["btn-music"]._dom_element
+    if music_enabled:
+        btn.classList.remove("is-muted")
+        btn.setAttribute("title", "Mute Music")
+        # resume_background_music()
+    else:
+        btn.classList.add("is-muted")
+        btn.setAttribute("title", "Unmute Music")
+        # pause_background_music()
+
+def open_instructions_modal(event):
+    modal = web.page["modal-instructions"]._dom_element
+    modal.showModal()
