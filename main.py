@@ -80,8 +80,10 @@ def start_game(event):
     web.page["game-over-screen"].hidden = True
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
-    web.page["Hami_image"]._dom_element.classList.remove("Hami_attack", "Hami_devour")
+    web.page["hami-speech-bubble"].hidden = True
+    web.page["Hami_image"]._dom_element.classList.remove("Hami_attack", "Hami_devour", "hami-bounce")
     web.page["background"]._dom_element.classList.remove("evil_gradient")
+
 
     round_active = True
     show_history()
@@ -491,16 +493,17 @@ def play_squeak_sound():
     except Exception as e:
         print(f"Squeak audio error: {e}")
 
+@when("click", "#Hami_image")
 async def on_hami_clicked(event=None):
     global hami_click_counter
     # Don't squeak if Hami is crazy or evil!
-    if game_over or hearts == 0:
+    if game_over or hearts <= 0:
         return
 
     hami_click_counter += 1
     current_click = hami_click_counter
 
-    # 1. Trigger the squish-bounce animation (restart animation if clicked repeatedly)
+    # 1. Trigger the squish-bounce animation
     img = web.page["Hami_image"]._dom_element
     img.classList.remove("hami-bounce")
     _ = img.offsetWidth  # Reflow trick to restart CSS animation immediately

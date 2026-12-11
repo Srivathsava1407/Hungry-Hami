@@ -211,13 +211,6 @@ body {
     border-color: #772222;
 }
 
-#Hami_image {
-    height: 15rem;
-    width: auto;
-    max-width: 90vw;
-    object-fit: contain;
-}
-
 .Hami_attack {
     position: fixed;
     top: 50%;
@@ -259,10 +252,28 @@ body {
     user-select: none;
     -webkit-user-drag: none;
     transition: transform 0.15s ease;
+    height: 15rem;
+    width: auto;
+    max-width: 90vw;
+    object-fit: contain;
 }
 
-#Hami_image:hover {
+/* Only scale on hover when Hami is happy or worried — NEVER when attacking or devouring */
+#Hami_image:not(.Hami_attack):not(.Hami_devour):hover {
     transform: scale(1.04);
+}
+
+/* As soon as hearts == 0 and Hami attacks/devours, kill all pointer events & transitions */
+#Hami_image.Hami_attack,
+#Hami_image.Hami_devour {
+    pointer-events: none;
+    cursor: default;
+    transition: none;
+}
+
+/* Guarantee speech bubble is hidden if the horror background is active */
+.bg-pattern.evil_gradient ~ footer #hami-speech-bubble {
+    display: none !important;
 }
 
 /* Squish-and-stretch bounce from the ground up */
