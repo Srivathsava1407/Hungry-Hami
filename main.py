@@ -412,6 +412,56 @@ def play_horror_drone():
     except Exception as e:
         print(f"Audio drone error: {e}")
 
+def play_click_sound():
+    """Generates a crisp, tactile chibi switch-click sound."""
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+
+        if audio_ctx.state == "suspended":
+            audio_ctx.resume()
+
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+        now = audio_ctx.currentTime
+
+        # Triangle wave gives that punchy wooden/tactile button feel
+        osc.type = "triangle"
+
+        # Crisp downward pitch drop: 1100Hz -> 320Hz in 45ms
+        osc.frequency.setValueAtTime(1100, now)
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.045)
+
+        # Snappy volume envelope: loud initial transient, instant decay
+        gain.gain.setValueAtTime(0.22, now)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 0.045)
+    except Exception as e:
+        print(f"Click audio error: {e}")
+
+def on_global_click(event):
+    target = event.target
+    if not target:
+        return
+
+    # Check if a button or the history checkbox was clicked
+    btn = target.closest("button, input[type='checkbox']")
+    if btn:
+        # In-game objects already have their own pop sound
+        if hasattr(btn, "classList") and "object" in btn.classList:
+            return
+        play_click_sound()
+
+# Register the global listener
+document.addEventListener("click", create_proxy(on_global_click))
+
 # Background Music Setup
 bg_music.volume = 0.4  # 40% volume is comfortable and won't blast players' ears
 
