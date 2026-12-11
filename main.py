@@ -6,7 +6,12 @@ from pyscript import web, when
 
 import rules
 
-from js import window
+from js import window , document
+
+from pyodide.ffi import create_proxy
+
+# fetches the bg_music from index.html
+bg_music = document.getElementById("bg-music")
 
 # establish the current rule as None at the start of the game
 current_rule = None
@@ -53,6 +58,9 @@ def choose_difficulty(event):
 @when("click", "#start-button")
 def start_game(event):
     global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
+
+    if music_enabled and bg_music.paused:
+        bg_music.play()
 
     # Generate a fresh rule for this round
     current_rule = rules.get_rule(selected_difficulty)
@@ -118,6 +126,7 @@ def choose_object(event):
         if hearts == 0:
             game_over = True
             round_active = False
+            bg_music.pause()
 
             web.page["check"]._dom_element.checked = False
             show_history()
@@ -282,8 +291,6 @@ def show_history():
 def history_toggle_changed(event):
     show_history()
 
-from js import document
-
 def open_credits_modal(event=None):
     modal = document.getElementById("modal-credits")
     if modal:
@@ -402,8 +409,37 @@ def play_horror_drone():
     except Exception as e:
         print(f"Audio drone error: {e}")
 
-# Track music state
+# Background Music Setup
+bg_music.volume = 0.4  # 40% volume is comfortable and won't blast players' ears
+
 music_enabled = True
+
+def start_bg_music():
+    """Attempts to play background music if enabled."""
+    if music_enabled:
+        try:
+            # .play() returns a JS Promise
+            promise = bg_music.play()
+            if promise is not None:
+                # Catch browser autoplay restriction silently
+                promise.catch(create_proxy(lambda err: print("Autoplay waiting for first player click...")))
+        except Exception as e:
+            print(f"Audio playback notice: {e}")
+
+def on_first_interaction(event):
+    """Starts music on player's first click/touch and removes the listener."""
+    start_bg_music()
+    # Clean up listeners so this only runs once
+    window.removeEventListener("pointerdown", interaction_proxy)
+    window.removeEventListener("keydown", interaction_proxy)
+
+# Attach one-time unlock listeners for first click or keypress
+interaction_proxy = create_proxy(on_first_interaction)
+window.addEventListener("pointerdown", interaction_proxy)
+window.addEventListener("keydown", interaction_proxy)
+
+# Try immediate autoplay (works if browser/domain already has high user engagement)
+start_bg_music()
 
 @when("click", "#btn-music")
 def toggle_music(event):
@@ -414,12 +450,8 @@ def toggle_music(event):
     if music_enabled:
         btn.classList.remove("is-muted")
         btn.setAttribute("title", "Mute Music")
-        # resume_background_music()
+        bg_music.play()
     else:
         btn.classList.add("is-muted")
         btn.setAttribute("title", "Unmute Music")
-        # pause_background_music()
-
-def open_instructions_modal(event):
-    modal = web.page["modal-instructions"]._dom_element
-    modal.showModal()
+        bg_music.pause()
