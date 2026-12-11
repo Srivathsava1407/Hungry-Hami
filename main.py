@@ -463,7 +463,7 @@ def on_global_click(event):
 document.addEventListener("click", create_proxy(on_global_click))
 
 # Background Music Setup
-bg_music.volume = 0.4  # 40% volume is comfortable and won't blast players' ears
+bg_music.volume = 0.1  # 10% volume is comfortable
 
 music_enabled = True
 
