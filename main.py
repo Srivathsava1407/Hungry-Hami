@@ -136,6 +136,7 @@ def choose_object(event):
             web.page["background"]._dom_element.classList.add("evil_gradient")
             asyncio.create_task(turn_Hami_evil(round_number))
             web.page["game-message"].textContent = "You Lose!"
+            web.page["hami-speech-bubble"].hidden = True
 
     history_inventory(is_correct, button)
 
@@ -455,3 +456,72 @@ def toggle_music(event):
         btn.classList.add("is-muted")
         btn.setAttribute("title", "Unmute Music")
         bg_music.pause()
+
+hami_click_counter = 0
+
+def play_squeak_sound():
+    """Generates a tiny, cute high-pitched squeak when Hami is clicked."""
+    global audio_ctx
+    try:
+        if audio_ctx is None:
+            AudioContext = window.AudioContext or window.webkitAudioContext
+            audio_ctx = AudioContext.new()
+
+        if audio_ctx.state == 'suspended':
+            audio_ctx.resume()
+
+        osc = audio_ctx.createOscillator()
+        gain = audio_ctx.createGain()
+        now = audio_ctx.currentTime
+
+        osc.type = 'sine'
+        # Chirp from 650Hz up to 1200Hz, then settling at 900Hz
+        osc.frequency.setValueAtTime(650, now)
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.07)
+        osc.frequency.exponentialRampToValueAtTime(850, now + 0.15)
+
+        gain.gain.setValueAtTime(0.18, now)
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15)
+
+        osc.connect(gain)
+        gain.connect(audio_ctx.destination)
+
+        osc.start(now)
+        osc.stop(now + 0.15)
+    except Exception as e:
+        print(f"Squeak audio error: {e}")
+
+async def on_hami_clicked(event=None):
+    global hami_click_counter
+    # Don't squeak if Hami is crazy or evil!
+    if game_over or hearts == 0:
+        return
+
+    hami_click_counter += 1
+    current_click = hami_click_counter
+
+    # 1. Trigger the squish-bounce animation (restart animation if clicked repeatedly)
+    img = web.page["Hami_image"]._dom_element
+    img.classList.remove("hami-bounce")
+    _ = img.offsetWidth  # Reflow trick to restart CSS animation immediately
+    img.classList.add("hami-bounce")
+
+    # 2. Pick a cute hungry quote
+    hungry_phrases = [
+        "I'm so hungry! 🌻",
+        "Feed me please! ✨",
+        "My tummy is rumbling! 🌰",
+        "Got any sunflower seeds? (｡♥‿♥｡)",
+        "Hami needs snacks! 🍓",
+    ]
+    bubble = web.page["hami-speech-bubble"]
+    bubble.textContent = random.choice(hungry_phrases)
+    bubble.hidden = False
+
+    # 3. Play the squeak SFX
+    play_squeak_sound()
+
+    # 4. Hide bubble after 2.2 seconds (unless another click happened)
+    await asyncio.sleep(2.2)
+    if hami_click_counter == current_click:
+        bubble.hidden = True
