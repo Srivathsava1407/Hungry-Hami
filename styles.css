@@ -398,6 +398,13 @@ header {
     z-index: 20;
 }
 
+/* hide the credits button once Hami turns evil */
+.bg-pattern.evil_gradient ~ #btn-credits {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
 footer {
     position: static;
 }
