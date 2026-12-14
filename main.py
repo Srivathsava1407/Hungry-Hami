@@ -74,9 +74,11 @@ def start_game(event):
     show_objects(round_objects)
     web.page["screen-menu"].hidden = True
     web.page["screen-game"].hidden = False
+    web.page["win-screen"].hidden = True
     web.page["objects"].hidden = False
     web.page["lives"].hidden = False
     web.page["hearts"].textContent = hearts * "❤️"
+    web.page["game-message"].hidden = False
     web.page["game-over-screen"].hidden = True
     web.page["correct-history-objects"].innerHTML = ""
     web.page["wrong-history-objects"].innerHTML = ""
@@ -585,11 +587,12 @@ def show_win_screen():
     game_over = True
     round_active = False
 
-    # 1. Hide the round elements
+    # 1. Hide the round elements and the status prompt
     web.page["objects"].hidden = True
     web.page["lives"].hidden = True
     web.page["show-history-toggle"].hidden = True
     web.page["history"].hidden = True
+    web.page["game-message"].hidden = True # <-- Hides duplicate "You Win!" text
 
     # 2. Reveal the win screen
     web.page["win-screen"].hidden = False
