@@ -167,11 +167,44 @@ def matches_rule(item, rule):
 
     return True
 
+def get_matching_value(condition):
+    """Returns a value that SATISFIES the condition."""
+    attribute = condition["attribute"]
+    op = condition.get("operator", "equals")
+
+    if op == "even":
+        return random.choice(range(2, 101, 2))
+    elif op == "odd":
+        return random.choice(range(1, 101, 2))
+    else:
+        return condition["value"]
+
+def get_failing_value(condition):
+    """Returns a value that INTENTIONALLY FAILS the condition."""
+    attribute = condition["attribute"]
+    op = condition.get("operator", "equals")
+
+    if op == "even":
+        return random.choice(range(1, 101, 2))
+    elif op == "odd":
+        return random.choice(range(2, 101, 2))
+    else:
+        possible_values = {
+            "color": COLORS,
+            "size": SIZES,
+            "shape": SVG_SHAPES,
+            "number": range(1, 101),
+        }.get(attribute)
+
+        failing = [v for v in possible_values if v != condition["value"]]
+        return random.choice(failing)
+
 def generate_round(rule):
     conditions = rule["conditions"]
     if not conditions:
         raise ValueError("A rule must have at least one condition.")
 
+    # 1. Start with completely random base objects
     items = [
         {
             "color": random.choice(COLORS),
@@ -185,52 +218,40 @@ def generate_round(rule):
 
     matching_count = random.randint(2, OBJECT_COUNT - 5)
     matching_indexes = set(random.sample(range(OBJECT_COUNT), matching_count))
+    non_matching_indexes = [i for i in range(OBJECT_COUNT) if i not in matching_indexes]
 
-        # Make the matching objects satisfy all conditions.
+    # 2. Make the WINNING objects satisfy ALL conditions
     for index in matching_indexes:
         item = items[index]
         for condition in conditions:
-            attribute = condition["attribute"]
-            op = condition.get("operator", "equals")
+            item[condition["attribute"]] = get_matching_value(condition)
 
-            if op == "even":
-                item[attribute] = random.choice(range(2, 101, 2))
-            elif op == "odd":
-                item[attribute] = random.choice(range(1, 101, 2))
-            else:
-                item[attribute] = condition["value"]
+    # 3. Create the TRAP / NEAR-MISS DECOYS for non-matching objects
+    # We ensure that non-matching objects fail AT LEAST one condition,
+    # but actively match other conditions when possible (the trap!).
+    for index in non_matching_indexes:
+        item = items[index]
 
-    # Make every other object fail the first condition.
-    condition = conditions[0]
-    attribute = condition["attribute"]
-    op = condition.get("operator", "equals")
+        if len(conditions) == 1:
+            # Single condition rule (Easy): must fail the only condition
+            item[conditions[0]["attribute"]] = get_failing_value(conditions[0])
+        else:
+            # Multi-condition rule (Medium / Hard):
+            # Pick exactly ONE condition for this object to FAIL (making it a near-miss bait)
+            fail_condition_index = random.randrange(len(conditions))
 
-    if op == "even":
-        failing_values = list(range(1, 101, 2))
-    elif op == "odd":
-        failing_values = list(range(2, 101, 2))
-    else:
-        possible_values = {
-            "color": COLORS,
-            "size": SIZES,
-            "shape": SVG_SHAPES,
-            "number": range(1, 101),
-        }.get(attribute)
-
-        if possible_values is None:
-            raise ValueError(f"Unsupported rule attribute: {attribute}")
-
-        failing_values = [
-            value for value in possible_values
-            if value != condition["value"]
-        ]
-
-    if not failing_values:
-        raise ValueError(f"Cannot create a non-matching object for {attribute}.")
-
-    for index, item in enumerate(items):
-        if index not in matching_indexes:
-            item[attribute] = random.choice(failing_values)
+            for c_idx, condition in enumerate(conditions):
+                attr = condition["attribute"]
+                if c_idx == fail_condition_index:
+                    # Intentionally fail this one condition!
+                    item[attr] = get_failing_value(condition)
+                else:
+                    # 75% chance to MATCH the other condition (near-miss trap),
+                    # or 25% chance to also be random/fail (variety)
+                    if random.random() < 0.75:
+                        item[attr] = get_matching_value(condition)
+                    else:
+                        item[attr] = get_failing_value(condition)
 
     return items, matching_count
 
