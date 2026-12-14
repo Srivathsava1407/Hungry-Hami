@@ -94,8 +94,8 @@ body {
     z-index: 10;
 }
 
-.win-screen.is-hidden {
-    display: none !important;
+.win-screen[hidden] {
+    display: none;
 }
 
 /* Frosted celebration card */
