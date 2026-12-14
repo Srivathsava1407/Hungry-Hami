@@ -11,6 +11,7 @@ COLOR_NAMES = {
 
 COLORS = list(COLOR_NAMES.keys())
 
+SIZE = random.choice(['small', 'big'])
 
 def get_rule(difficulty="Easy"):
     """
@@ -23,59 +24,34 @@ def get_rule(difficulty="Easy"):
         return random.choice([
             {
                 "prompt": f"Choose the {color_name} objects",
-                "conditions": [{"attribute": "color", "value": hex_color}],
+                "conditions": [{"attribute": "color", "value": hex_color}]
             },
             {
-                "prompt": "Choose the small objects",
-                "conditions": [{"attribute": "size", "value": "small"}],
-            },
-            {
-                "prompt": "Choose the big objects",
-                "conditions": [{"attribute": "size", "value": "big"}],
-            },
+                "prompt": f"Choose the {SIZE} objects",
+                "conditions": [{"attribute": "size", "value": SIZE}]
+            }
         ])
 
     elif difficulty == "Medium":
         return random.choice([
             {
-                "prompt": f"Choose the small {color_name} objects",
+                "prompt": f"Choose the {SIZE} {color_name} objects",
                 "conditions": [
-                    {"attribute": "size", "value": "small"},
-                    {"attribute": "color", "value": hex_color},
+                    {"attribute": "size", "value": SIZE},
+                    {"attribute": "color", "value": hex_color}
                 ],
             },
             {
-                "prompt": f"Choose the big {color_name} objects",
+                "prompt": f"Choose the {SIZE} objects with even numbers",
                 "conditions": [
-                    {"attribute": "size", "value": "big"},
-                    {"attribute": "color", "value": hex_color},
+                    {"attribute": "size", "value": SIZE},
+                    {"attribute": "number", "operator": "even"}
                 ],
             },
             {
-                "prompt": "Choose the big objects with even numbers",
+                "prompt": f"Choose the {SIZE} objects with odd numbers",
                 "conditions": [
-                    {"attribute": "size", "value": "big"},
-                    {"attribute": "number", "operator": "even"},
-                ],
-            },
-            {
-                "prompt": "Choose the small objects with even numbers",
-                "conditions": [
-                    {"attribute": "size", "value": "small"},
-                    {"attribute": "number", "operator": "even"},
-                ],
-            },
-            {
-                "prompt": "Choose the big objects with odd numbers",
-                "conditions": [
-                    {"attribute": "size", "value": "big"},
-                    {"attribute": "number", "operator": "odd"}
-                ]
-            },
-            {
-                "prompt": "Choose the small objects with odd numbers",
-                "conditions": [
-                    {"attribute": "size", "value": "small"},
+                    {"attribute": "size", "value": SIZE},
                     {"attribute": "number", "operator": "odd"}
                 ]
             }
@@ -84,19 +60,19 @@ def get_rule(difficulty="Easy"):
     elif difficulty == "Hard":
         return random.choice([
             {
-                "prompt": f"Choose the big {color_name} objects with even numbers",
+                "prompt": f"Choose the {SIZE} {color_name} objects with even numbers",
                 "conditions": [
-                    {"attribute": "size", "value": "big"},
+                    {"attribute": "size", "value": SIZE},
                     {"attribute": "color", "value": hex_color},
-                    {"attribute": "number", "operator": "even"},
+                    {"attribute": "number", "operator": "even"}
                 ],
             },
             {
-                "prompt": f"Choose the small {color_name} objects with even numbers",
+                "prompt": f"Choose the {SIZE} {color_name} objects with odd numbers",
                 "conditions": [
-                    {"attribute": "size", "value": "small"},
+                    {"attribute": "size", "value": SIZE},
                     {"attribute": "color", "value": hex_color},
-                    {"attribute": "number", "operator": "even"},
+                    {"attribute": "number", "operator": "odd"}
                 ],
             }
         ])
