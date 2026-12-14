@@ -154,9 +154,13 @@ SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 def matches_rule(item, rule):
     for condition in rule["conditions"]:
         value = item[condition["attribute"]]
+        op = condition.get("operator", "equals")
 
-        if condition.get("operator", "equals") == "even":
+        if op == "even":
             if value % 2 != 0:
+                return False
+        elif op == "odd":
+            if value % 2 == 0:
                 return False
         elif value != condition["value"]:
             return False
@@ -182,23 +186,29 @@ def generate_round(rule):
     matching_count = random.randint(2, OBJECT_COUNT - 5)
     matching_indexes = set(random.sample(range(OBJECT_COUNT), matching_count))
 
-    # Make the matching objects satisfy all conditions.
+        # Make the matching objects satisfy all conditions.
     for index in matching_indexes:
         item = items[index]
         for condition in conditions:
             attribute = condition["attribute"]
+            op = condition.get("operator", "equals")
 
-            if condition.get("operator", "equals") == "even":
+            if op == "even":
                 item[attribute] = random.choice(range(2, 101, 2))
+            elif op == "odd":
+                item[attribute] = random.choice(range(1, 101, 2))
             else:
                 item[attribute] = condition["value"]
 
     # Make every other object fail the first condition.
     condition = conditions[0]
     attribute = condition["attribute"]
+    op = condition.get("operator", "equals")
 
-    if condition.get("operator", "equals") == "even":
+    if op == "even":
         failing_values = list(range(1, 101, 2))
+    elif op == "odd":
+        failing_values = list(range(2, 101, 2))
     else:
         possible_values = {
             "color": COLORS,
