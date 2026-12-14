@@ -51,10 +51,6 @@ def get_rule(difficulty="Easy"):
                     {"attribute": "color", "value": hex_color},
                 ],
             },
-        ])
-
-    elif difficulty == "Hard":
-        return random.choice([
             {
                 "prompt": "Choose the big objects with even numbers",
                 "conditions": [
@@ -82,6 +78,26 @@ def get_rule(difficulty="Easy"):
                     {"attribute": "size", "value": "small"},
                     {"attribute": "number", "operator": "odd"}
                 ]
+            }
+        ])
+
+    elif difficulty == "Hard":
+        return random.choice([
+            {
+                "prompt": f"Choose the big {color_name} objects with even numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "big"},
+                    {"attribute": "color", "value": hex_color},
+                    {"attribute": "number", "operator": "even"},
+                ],
+            },
+            {
+                "prompt": f"Choose the small {color_name} objects with even numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "small"},
+                    {"attribute": "color", "value": hex_color},
+                    {"attribute": "number", "operator": "even"},
+                ],
             }
         ])
 
