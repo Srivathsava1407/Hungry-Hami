@@ -36,6 +36,9 @@ DIFFICULTY_OBJECT_COUNTS = {
 }
 SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 
+PRIMES = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97}
+NON_PRIMES = [n for n in range(1, 101) if n not in PRIMES]
+
 current_rule = rules.get_rule("Easy")
 @when("click", ".difficulty-pills")
 def choose_difficulty(event):
@@ -171,6 +174,9 @@ def matches_rule(item, rule):
         elif op == "multiple_of":
             if value % condition["value"] != 0:
                 return False
+        elif op == "prime":
+            if value not in PRIMES:
+                return False
         elif value != condition["value"]:
             return False
 
@@ -185,6 +191,11 @@ def get_matching_value(condition):
         return random.choice(range(2, 101, 2))
     elif op == "odd":
         return random.choice(range(1, 101, 2))
+    elif op == "multiple_of":
+        k = condition["value"]
+        return random.choice([n for n in range(1, 101) if n % k == 0])
+    elif op == "prime":
+        return random.choice(list(PRIMES))
     else:
         return condition["value"]
 
@@ -197,6 +208,11 @@ def get_failing_value(condition):
         return random.choice(range(1, 101, 2))
     elif op == "odd":
         return random.choice(range(2, 101, 2))
+    elif op == "multiple_of":
+        k = condition["value"]
+        return random.choice([n for n in range(1, 101) if n % k != 0])
+    elif op == "prime":
+        return random.choice(NON_PRIMES)
     else:
         possible_values = {
             "color": COLORS,

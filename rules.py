@@ -83,6 +83,13 @@ def get_rule(difficulty="Easy"):
                     {"attribute": "color", "value": hex_color},
                     {"attribute": "number", "operator": "multiple_of", "value": NUMBER}
                 ]
+            },
+            {
+                "prompt": f"Choose the {color_name} objects with prime numbers",
+                "conditions": [
+                    {"attribute": "color", "value": hex_color},
+                    {"attribute": "number", "operator": "prime"}
+                ],
             }
         ])
 
