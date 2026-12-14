@@ -26,6 +26,16 @@ selected_difficulty = "Easy"
 round_active = False
 game_over = False
 
+COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
+SIZES = ["small", "big"]
+# Replace OBJECT_COUNT = 18 with this:
+DIFFICULTY_OBJECT_COUNTS = {
+    "Easy": 18,
+    "Medium": 27,
+    "Hard": 36,
+}
+SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
+
 current_rule = rules.get_rule("Easy")
 @when("click", ".difficulty-pills")
 def choose_difficulty(event):
@@ -69,7 +79,7 @@ def start_game(event):
     hearts = 5
     game_over = False
     set_Hami("sweet", "A cheerful Hami idle")
-    round_objects, matching_count = generate_round(current_rule)
+    round_objects, matching_count = generate_round(current_rule, selected_difficulty)
     correct_selected = 0
     show_objects(round_objects)
     web.page["screen-menu"].hidden = True
@@ -146,10 +156,6 @@ def choose_object(event):
     history_inventory(is_correct, button)
 
 # code to create random selection of objects according to current_rule
-COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
-SIZES = ["small", "big"]
-OBJECT_COUNT = 18
-SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 
 def matches_rule(item, rule):
     for condition in rule["conditions"]:
@@ -199,12 +205,15 @@ def get_failing_value(condition):
         failing = [v for v in possible_values if v != condition["value"]]
         return random.choice(failing)
 
-def generate_round(rule):
+def generate_round(rule, difficulty="Easy"):
     conditions = rule["conditions"]
     if not conditions:
         raise ValueError("A rule must have at least one condition.")
 
-    # 1. Start with completely random base objects
+    # 1. Determine how many objects to spawn based on chosen difficulty
+    object_count = DIFFICULTY_OBJECT_COUNTS.get(difficulty, 18)
+
+    # 2. Start with completely random base objects
     items = [
         {
             "color": random.choice(COLORS),
@@ -213,41 +222,37 @@ def generate_round(rule):
             "number": random.randint(1, 100),
             "selected": False,
         }
-        for _ in range(OBJECT_COUNT)
+        for _ in range(object_count)
     ]
 
-    matching_count = random.randint(2, OBJECT_COUNT - 5)
-    matching_indexes = set(random.sample(range(OBJECT_COUNT), matching_count))
-    non_matching_indexes = [i for i in range(OBJECT_COUNT) if i not in matching_indexes]
+    # 3. Scale winning targets: keep 3 to 6 targets on Easy, up to 7 on Hard
+    # This guarantees the board is mostly filled with tricky near-miss traps!
+    max_matches = min(object_count - 4, max(4, object_count // 3 + 2))
+    matching_count = random.randint(3, max_matches)
 
-    # 2. Make the WINNING objects satisfy ALL conditions
+    matching_indexes = set(random.sample(range(object_count), matching_count))
+    non_matching_indexes = [i for i in range(object_count) if i not in matching_indexes]
+
+    # 4. Make WINNING objects satisfy all conditions
     for index in matching_indexes:
         item = items[index]
         for condition in conditions:
             item[condition["attribute"]] = get_matching_value(condition)
 
-    # 3. Create the TRAP / NEAR-MISS DECOYS for non-matching objects
-    # We ensure that non-matching objects fail AT LEAST one condition,
-    # but actively match other conditions when possible (the trap!).
+    # 5. Trap generator for non-matching objects
     for index in non_matching_indexes:
         item = items[index]
 
         if len(conditions) == 1:
-            # Single condition rule (Easy): must fail the only condition
             item[conditions[0]["attribute"]] = get_failing_value(conditions[0])
         else:
-            # Multi-condition rule (Medium / Hard):
-            # Pick exactly ONE condition for this object to FAIL (making it a near-miss bait)
             fail_condition_index = random.randrange(len(conditions))
 
             for c_idx, condition in enumerate(conditions):
                 attr = condition["attribute"]
                 if c_idx == fail_condition_index:
-                    # Intentionally fail this one condition!
                     item[attr] = get_failing_value(condition)
                 else:
-                    # 75% chance to MATCH the other condition (near-miss trap),
-                    # or 25% chance to also be random/fail (variety)
                     if random.random() < 0.75:
                         item[attr] = get_matching_value(condition)
                     else:
