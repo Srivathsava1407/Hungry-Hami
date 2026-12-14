@@ -119,6 +119,7 @@ def choose_object(event):
         if correct_selected == matching_count:
             web.page["game-message"].textContent = "You Win!"
             current_rule = None
+            show_win_screen()
     else:
         web.page["game-message"].textContent = "Not that one. Try again"
         button.disabled = True
@@ -578,3 +579,40 @@ async def on_hami_clicked(event=None):
     await asyncio.sleep(2.2)
     if hami_click_counter == current_click:
         bubble.hidden = True
+
+def show_win_screen():
+    global game_over, round_active
+    game_over = True
+    round_active = False
+
+    # 1. Hide the round elements
+    web.page["objects"].hidden = True
+    web.page["lives"].hidden = True
+    web.page["show-history-toggle"].hidden = True
+    web.page["history"].hidden = True
+
+    # 2. Reveal the win screen
+    web.page["win-screen"].hidden = False
+
+    # 3. Sweet happy Hami celebration
+    set_Hami("sweet", "A celebratory happy Hami")
+
+
+@when("click", "#btn-play-again")
+def on_play_again(event):
+    global game_over, round_active
+
+    # 1. Hide the win screen and game view
+    web.page["win-screen"].hidden = True
+    web.page["screen-game"].hidden = True
+
+    # 2. Return to the main menu
+    web.page["screen-menu"].hidden = False
+
+    # 3. Update the menu status subtitle so the player sees their progress
+    rule_msg = web.page["game-rule"]
+    if rule_msg:
+        rule_msg.textContent = f"Round {round_number} Cleared! Ready for Round {round_number + 1}?"
+
+    game_over = False
+    round_active = False
