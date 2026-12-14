@@ -168,6 +168,9 @@ def matches_rule(item, rule):
         elif op == "odd":
             if value % 2 == 0:
                 return False
+        elif op == "multiple_of":
+            if value % condition["value"] != 0:
+                return False
         elif value != condition["value"]:
             return False
 
