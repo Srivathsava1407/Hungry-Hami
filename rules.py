@@ -69,6 +69,20 @@ def get_rule(difficulty="Easy"):
                     {"attribute": "number", "operator": "even"},
                 ],
             },
+            {
+                "prompt": "Choose the big objects with odd numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "big"},
+                    {"attribute": "number", "operator": "odd"}
+                ]
+            },
+            {
+                "prompt": "Choose the small objects with odd numbers",
+                "conditions": [
+                    {"attribute": "size", "value": "small"},
+                    {"attribute": "number", "operator": "odd"}
+                ]
+            }
         ])
 
     return None
