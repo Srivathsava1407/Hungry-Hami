@@ -25,7 +25,19 @@
                 <h1 class="my-heading font-effect-shadow-multiple interactive">Hungry Hami</h1>
                 <button id="btn-instructions" class="chibi-icon-btn" type="button" py-click="open_instructions_modal" title="How to Play">?</button>
             </nav>
-            <p class="title-tagline interactive">Can you keep hami happy?</p>
+            <section id="utility-bar">
+                <!-- The history option button -->
+                <div class="show-history-toggle" id="show-history-toggle">
+                    <p>show history</p>
+                    <input type="checkbox" id="check">
+                    <label for="check" class="history-toggle-button"></label>
+                </div>
+                <p class="title-tagline interactive">Can you keep hami happy?</p>
+                <!-- section for displaying lives -->
+                <div class="lives" id="lives" hidden>
+                    <p id="hearts"></p>
+                </div>
+            </section>
         </header>
 
         <main id="screen-menu">
@@ -51,15 +63,6 @@
         </main>
 
         <main id="screen-game" hidden>
-            <section>
-                <!-- The history option button -->
-                <div class="show-history-toggle" id="show-history-toggle">
-                    <p>show history</p>
-                    <input type="checkbox" id="check">
-                    <label for="check" class="history-toggle-button"></label>
-                </div>
-            </section>
-
             <!-- Win Screen (hidden by default) -->
             <section id="win-screen" class="win-screen hidden">
             <!-- Looping Chibi Confetti -->
@@ -92,11 +95,6 @@
             <div class="objects" id="objects" hidden></div>
 
             <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
-
-            <!-- section for displaying lives -->
-            <div class="lives" id="lives" hidden>
-                <p id="hearts"></p>
-            </div>
 
             <!-- section for diplaying last played objects -->
             <section class="history" id="history" hidden>
