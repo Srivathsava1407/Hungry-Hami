@@ -520,10 +520,6 @@ body {
     box-shadow: 0 0px 0 #d8687c; /* Flattened when pressed */
 }
 
-header {
-    text-align: center;
-}
-
 .my-heading {
     color: #ff8da1;
     font-family: 'Rancho', serif;
@@ -830,6 +826,53 @@ input:checked + .history-toggle-button {
 
 input:checked + .history-toggle-button::before {
     transform: translateX(25px);
+}
+
+/* ==========================================================================
+    Header Utility Bar
+   ========================================================================== */
+#utility-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0.5rem auto 1rem auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+/* Left Slot: History toggle */
+#utility-bar .show-history-toggle {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+#utility-bar .show-history-toggle p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Center Slot: Tagline pill stays centered */
+#utility-bar .title-tagline {
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+
+/* Right Slot: Hearts / lives display */
+#utility-bar .lives {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#utility-bar .lives p {
+    margin: 0;
+    font-size: 1.25rem;
 }
 
 /* lives section styling */

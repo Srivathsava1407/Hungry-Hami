@@ -146,6 +146,8 @@ def choose_object(event):
             round_active = False
             bg_music.pause()
 
+            # Hide lives and reset history toggle for the evil sequence
+            web.page["lives"].hidden = True
             web.page["check"]._dom_element.checked = False
             show_history()
 
@@ -339,7 +341,8 @@ def show_history():
     toggle = web.page["show-history-toggle"]
     checkbox = web.page["check"]
 
-    toggle.hidden = is_hard
+    # Toggle only appears if difficulty is NOT Hard AND a round is currently active
+    toggle.hidden = is_hard or not round_active
 
     if is_hard:
         checkbox.checked = False

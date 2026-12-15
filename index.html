@@ -26,14 +26,16 @@
                 <button id="btn-instructions" class="chibi-icon-btn" type="button" py-click="open_instructions_modal" title="How to Play">?</button>
             </nav>
             <section id="utility-bar">
-                <!-- The history option button -->
-                <div class="show-history-toggle" id="show-history-toggle">
+                <!-- The history option button (starts hidden until game starts) -->
+                <div class="show-history-toggle" id="show-history-toggle" hidden>
                     <p>show history</p>
                     <input type="checkbox" id="check">
                     <label for="check" class="history-toggle-button"></label>
                 </div>
+                
                 <p class="title-tagline interactive">Can you keep hami happy?</p>
-                <!-- section for displaying lives -->
+                
+                <!-- section for displaying lives (starts hidden) -->
                 <div class="lives" id="lives" hidden>
                     <p id="hearts"></p>
                 </div>
