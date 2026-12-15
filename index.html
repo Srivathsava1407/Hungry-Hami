@@ -110,7 +110,7 @@
         <dialog id="modal-credits" class="chibi-modal">
             <div class="modal-content">
                 <h2>Credits & Info</h2>
-                <p>Version: 1.1</p>
+                <p>Version: 1.2.0</p>
                 <p>Game created with PyScript and Python.</p>
                 <ul>
                     <li>Music: ["Juhani Junkala [Chiptune Adventures] 1. Stage 1" by Juhani Junkala (CC0)]</li>
@@ -151,18 +151,42 @@
 
         <button id="btn-credits" class="chibi-icon-btn btn-floating-credits" type="button" py-click="open_credits_modal" title="Credits & Info">i</button>
 
-        <!-- Instructions Modal (styled like your credits modal) -->
+        <!-- Instructions Modal -->
         <dialog id="modal-instructions" class="chibi-modal">
             <div class="modal-content">
-                <h2>How to Play</h2>
-                <p>Follow the rule displayed at the bottom of the screen.</p>
-                <ul>
-                    <li>Click objects that match the Hami's rule.</li>
-                    <li>Don't break the rule, or the Hami loses patience!</li>
-                    <li>You have 5 lives before disaster strikes.</li>
-                </ul>
+                <h2>🌻 How to Play Hungry Hami</h2>
+                <p class="modal-subtitle">Keep Hami fed and happy, or suffer the consequences!</p>
+
+                <div class="instructions-section">
+                    <h3>1. The Lore</h3>
+                    <p>Hami is seemingly a very sweet and innocent hamster who grew up in a troubled household and endured a traumatic childhood. Now he suffers with rapid mood swings and <strong>picky eating habits</strong>, which seem to impulsively dictate what he chooses to eat each day.</p>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>2. Watch Your Hearts (❤️ x5)</h3>
+                    <ul>
+                        <li><strong>Correct Click:</strong> Hami stays cheerful and the item clears.</li>
+                        <li><strong>Mistake:</strong> You lose <strong>1 heart</strong> and Hami grows anxious.</li>
+                        <li><strong>0 Hearts:</strong> You do not want to know what happens!</li>
+                    </ul>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>3. Difficulty Tiers</h3>
+                    <ul>
+                        <li><strong>Easy (27 objects):</strong> Single-attribute rules (color or size). Includes the <em>Show History</em> toggle.</li>
+                        <li><strong>Medium (36 objects):</strong> Combined rules (e.g., color + size) with tricky decoy shapes.</li>
+                        <li><strong>Hard (45 objects):</strong> Mathematical challenges (primes, multiples, odd/even), dense decoys, and <strong>no history assistance</strong>!</li>
+                    </ul>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>💡 Pro Tips</h3>
+                    <p>Need to double-check past moves on Easy or Medium? Flip the <strong>Show History</strong> toggle in the header. Click Hami on the menu for a quick squeak!</p>
+                </div>
+
                 <form method="dialog">
-                    <button class="btn-secondary">Got it!</button>
+                    <button class="btn-secondary" type="submit">Got it, let's play! 🐾</button>
                 </form>
             </div>
         </dialog>
