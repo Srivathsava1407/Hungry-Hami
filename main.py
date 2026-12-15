@@ -1,3 +1,7 @@
+"""
+Main game logic for the matching game.
+"""
+
 import random
 
 import asyncio
@@ -9,6 +13,8 @@ import rules
 from js import window , document
 
 from pyodide.ffi import create_proxy, to_js
+
+import death_msg
 
 # fetches the bg_music from index.html
 bg_music = document.getElementById("bg-music")
@@ -47,6 +53,7 @@ NON_PRIMES = [n for n in range(1, 101) if n not in PRIMES]
 current_rule = rules.get_rule("Easy")
 @when("click", ".difficulty-pills")
 def choose_difficulty(event):
+    """Handles the difficulty selection pill clicks, updating the current rule and UI accordingly."""
     global current_rule, selected_difficulty, round_active
 
     # Get the clicked button (or closest button if an inner span was clicked)
@@ -75,6 +82,7 @@ def choose_difficulty(event):
 # define the event handler for the start button click
 @when("click", "#start-button")
 def start_game(event):
+    """Starts a new round of the game, initializing the rule, objects, and UI elements."""
     global round_objects, matching_count, correct_selected, hearts, current_rule, round_active, game_over, round_number
 
     if music_enabled and bg_music.paused:
@@ -110,6 +118,7 @@ def start_game(event):
 
 # define the event handler for the object selection click
 def choose_object(event):
+    """Handles the logic when a player selects an object, checking against the current rule and updating the game state."""
     global current_rule, hearts, correct_selected, game_over, round_number, round_active
 
     if current_rule is None or game_over:
@@ -168,6 +177,7 @@ def choose_object(event):
 # code to create random selection of objects according to current_rule
 
 def matches_rule(item, rule):
+    '''Checks if a given item satisfies all conditions of the current rule.'''
     for condition in rule["conditions"]:
         value = item[condition["attribute"]]
         op = condition.get("operator", "equals")
@@ -232,6 +242,7 @@ def get_failing_value(condition):
         return random.choice(failing)
 
 def generate_round(rule, difficulty="Easy"):
+    """Generates a new round of objects based on the current rule and difficulty."""
     conditions = rule["conditions"]
     if not conditions:
         raise ValueError("A rule must have at least one condition.")
@@ -297,6 +308,7 @@ SHAPE_FILES = {
 SHAPES = list(SHAPE_FILES)
 
 def show_objects(items):
+    '''Displays the generated objects on the game screen with appropriate styling and animations.'''
     container = web.page["objects"]
     container.innerHTML = ""
 
@@ -325,6 +337,7 @@ def show_objects(items):
 
 # function to display the past moves, showing the player which objects were accepted and which weren't in two different sections
 def history_inventory(is_correct, clicked_button):
+    ''' Updates the history section with a copy of the clicked object, placing it in either the correct or wrong history area based on the player's selection.'''
     destination_id = (
         "correct-history-objects"
         if is_correct
@@ -342,6 +355,7 @@ def history_inventory(is_correct, clicked_button):
 
 # function to check the display condition for the history section
 def show_history():
+    '''Controls the visibility of the history section based on difficulty and round state.'''
     is_hard = selected_difficulty == "Hard"
     toggle = web.page["show-history-toggle"]
     checkbox = web.page["check"]
@@ -358,20 +372,23 @@ def show_history():
 
 @when("change", "#check")
 def history_toggle_changed(event):
+    '''Handles the checkbox toggle for showing/hiding the history section.'''
     show_history()
 
 def open_credits_modal(event=None):
+    '''Opens the credits modal dialog when the credits button is clicked.'''
     modal = document.getElementById("modal-credits")
     if modal:
         modal.showModal()
 
 def open_instructions_modal(event=None):
+    '''Opens the instructions modal dialog when the instructions button is clicked.'''
     modal = document.getElementById("modal-instructions")
     if modal:
         modal.showModal()
 
-# function to define the Hami expression 
 def set_Hami(expression, alt_text):
+    """Updates the Hami image to reflect the specified expression and alt text."""
     image = web.page["Hami_image"]._dom_element
     image.setAttribute(
         "src",
@@ -379,9 +396,8 @@ def set_Hami(expression, alt_text):
     )
     image.setAttribute("alt", alt_text)
 
-import death_msg
-
 async def turn_Hami_evil(round_number_when_lost):
+    '''Handles the sequence of events when the player loses, turning Hami evil and triggering the game over screen.'''
     # 1. Brief pause for the crazy Hami jump
     await asyncio.sleep(5)
 
@@ -414,6 +430,7 @@ async def turn_Hami_evil(round_number_when_lost):
 
 @when("click", "#btn-respawn")
 def handle_respawn(event):
+    """Handles the respawn button click, resetting the game state and reloading the page."""
     window.location.reload()
 
 
@@ -421,6 +438,7 @@ def handle_respawn(event):
 audio_ctx = None
 
 def play_pop_sound():
+    """Generates a quick, satisfying pop sound via Web Audio."""
     global audio_ctx
     try:
         if audio_ctx is None:
@@ -518,6 +536,7 @@ def play_click_sound():
         print(f"Click audio error: {e}")
 
 def on_global_click(event):
+    """Global click listener to play a click sound for non-object buttons."""
     target = event.target
     if not target:
         return
@@ -567,6 +586,7 @@ start_bg_music()
 
 @when("click", "#btn-music")
 def toggle_music(event):
+    """Toggles background music on/off and updates the button state."""
     global music_enabled
     music_enabled = not music_enabled
     
@@ -616,6 +636,7 @@ def play_squeak_sound():
 
 @when("click", "#Hami_image")
 async def on_hami_clicked(event=None):
+    '''Handles the click event on Hami's image, triggering a squeak sound, animation, and speech bubble with a cute phrase.'''
     global hami_click_counter
     # Don't squeak if Hami is crazy or evil!
     if game_over or hearts <= 0:
@@ -652,6 +673,7 @@ async def on_hami_clicked(event=None):
         bubble.hidden = True
 
 def show_win_screen():
+    '''Displays the win screen with celebratory effects when the player wins the round.'''
     global game_over, round_active
     game_over = True
     round_active = False
@@ -681,6 +703,7 @@ def show_win_screen():
 
 @when("click", "#btn-play-again")
 def on_play_again(event):
+    '''Handles the "Play Again" button click, resetting the game state and returning to the main menu.'''
     global game_over, round_active, confetti_active
 
     # Stop win fanfare if still ringing
