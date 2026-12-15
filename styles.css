@@ -1,3 +1,7 @@
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     background-color: #f2eeea;
@@ -860,6 +864,12 @@ input:checked + .history-toggle-button::before {
 #utility-bar .title-tagline {
     flex: 0 0 auto;
     margin: 0 auto;
+}
+
+/* Ensure utility bar slots respect the hidden attribute */
+#utility-bar .show-history-toggle[hidden],
+#utility-bar .lives[hidden] {
+    display: none;
 }
 
 /* Right Slot: Hearts / lives display */

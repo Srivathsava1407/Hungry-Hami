@@ -677,3 +677,7 @@ def on_play_again(event):
 
     game_over = False
     round_active = False
+
+    # 4. Hide gameplay utility bar items on the menu
+    web.page["lives"].hidden = True
+    show_history()
