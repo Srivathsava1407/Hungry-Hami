@@ -632,6 +632,7 @@ async def on_hami_clicked(event=None):
         "My tummy is rumbling! 🌰",
         "Got any sunflower seeds? (｡♥‿♥｡)",
         "Hami needs snacks! 🍓",
+        "Don't forget to read the instructions on top right corner (^◕.◕^)ﾉ"
     ]
     bubble = web.page["hami-speech-bubble"]
     bubble.textContent = random.choice(hungry_phrases)
