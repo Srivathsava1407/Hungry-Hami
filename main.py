@@ -13,6 +13,10 @@ from pyodide.ffi import create_proxy
 # fetches the bg_music from index.html
 bg_music = document.getElementById("bg-music")
 
+win_sound = document.getElementById("win-sound")
+if win_sound:
+    win_sound.volume = 0.5
+
 # establish the current rule as None at the start of the game
 current_rule = None
 
@@ -651,23 +655,39 @@ def show_win_screen():
     game_over = True
     round_active = False
 
-    # 1. Hide the round elements and the status prompt
+    # 1. Pause background music and play win sound (if sound is enabled)
+    if music_enabled:
+        bg_music.pause()
+        if win_sound:
+            win_sound.currentTime = 0
+            win_sound.play()
+
+    # 2. Hide the round elements and the status prompt
     web.page["objects"].hidden = True
     web.page["lives"].hidden = True
     web.page["show-history-toggle"].hidden = True
     web.page["history"].hidden = True
-    web.page["game-message"].hidden = True # <-- Hides duplicate "You Win!" text
+    web.page["game-message"].hidden = True
 
-    # 2. Reveal the win screen
+    # 3. Reveal the win screen
     web.page["win-screen"].hidden = False
 
-    # 3. Sweet happy Hami celebration
+    # 4. Sweet happy Hami celebration
     set_Hami("sweet", "A celebratory happy Hami")
 
 
 @when("click", "#btn-play-again")
 def on_play_again(event):
     global game_over, round_active
+
+    # Stop win fanfare if still ringing
+    if win_sound:
+        win_sound.pause()
+        win_sound.currentTime = 0
+
+    # Resume background music if music toggle is on
+    if music_enabled and bg_music.paused:
+        bg_music.play()
 
     # 1. Hide the win screen and game view
     web.page["win-screen"].hidden = True
