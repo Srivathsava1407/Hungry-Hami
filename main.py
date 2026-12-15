@@ -30,9 +30,9 @@ COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
 SIZES = ["small", "big"]
 # Replace OBJECT_COUNT = 18 with this:
 DIFFICULTY_OBJECT_COUNTS = {
-    "Easy": 18,
-    "Medium": 27,
-    "Hard": 36,
+    "Easy": 27,
+    "Medium": 36,
+    "Hard": 45,
 }
 SVG_SHAPES = ["hexagon", "square", "triangle", "circle"]
 
