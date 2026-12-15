@@ -8,7 +8,7 @@ import rules
 
 from js import window , document
 
-from pyodide.ffi import create_proxy
+from pyodide.ffi import create_proxy, to_js
 
 # fetches the bg_music from index.html
 bg_music = document.getElementById("bg-music")
@@ -29,6 +29,7 @@ round_number = 0
 selected_difficulty = "Easy"
 round_active = False
 game_over = False
+confetti_active = False
 
 COLORS = ["#FF746C", "#9FDDD0", "#B5DAED", "#FFDC82", "#A290B7"]
 SIZES = ["small", "big"]
@@ -671,6 +672,8 @@ def show_win_screen():
 
     # 3. Reveal the win screen
     web.page["win-screen"].hidden = False
+    launch_win_confetti()
+    asyncio.create_task(run_win_cannons())
 
     # 4. Sweet happy Hami celebration
     set_Hami("sweet", "A celebratory happy Hami")
@@ -678,12 +681,14 @@ def show_win_screen():
 
 @when("click", "#btn-play-again")
 def on_play_again(event):
-    global game_over, round_active
+    global game_over, round_active, confetti_active
 
     # Stop win fanfare if still ringing
     if win_sound:
         win_sound.pause()
         win_sound.currentTime = 0
+
+    confetti_active = False
 
     # Resume background music if music toggle is on
     if music_enabled and bg_music.paused:
@@ -707,3 +712,62 @@ def on_play_again(event):
     # 4. Hide gameplay utility bar items on the menu
     web.page["lives"].hidden = True
     show_history()
+
+confetti_colors = ["#ff758f", "#ffb3c1", "#c1fba4", "#7bf1a8", "#ffbe0b", "#9d4edd"]
+
+def launch_win_confetti():
+    """Fires a celebratory burst of cute chibi-colored confetti."""
+    global confetti_colors
+    try:
+        if hasattr(window, "confetti"):
+            options = to_js({
+                "particleCount": 80,
+                "spread": 70,
+                "origin": {"y": 0.6},
+                "colors": confetti_colors
+            }, dict_converter=window.Object.fromEntries)
+            
+            window.confetti(options)
+    except Exception as e:
+        print(f"Confetti error: {e}")
+
+def fire_cannon_shot():
+    """Fires one burst from the left and right corners using to_js."""
+    global confetti_colors
+    if not hasattr(window, "confetti"):
+        return
+
+    # Left cannon (shoots up and right)
+    left_opts = to_js({
+        "particleCount": 80,
+        "angle": 60,
+        "spread": 55,
+        "origin": {"x": 0.0, "y": 0.5},
+        "colors": confetti_colors
+    }, dict_converter=window.Object.fromEntries)
+    window.confetti(left_opts)
+
+    # Right cannon (shoots up and left)
+    right_opts = to_js({
+        "particleCount": 80,
+        "angle": 120,
+        "spread": 55,
+        "origin": {"x": 1.0, "y": 0.5},
+        "colors": confetti_colors
+    }, dict_converter=window.Object.fromEntries)
+    window.confetti(right_opts)
+
+
+async def run_win_cannons():
+    """Loops cannon bursts every 250ms for up to 5 seconds unless cancelled."""
+    global confetti_active
+    confetti_active = True
+
+    # 20 iterations * 0.25 seconds = 5.0 seconds total
+    for _ in range(20):
+        if not confetti_active:
+            break
+        fire_cannon_shot()
+        await asyncio.sleep(0.25)
+
+    confetti_active = False
