@@ -360,6 +360,11 @@ def open_credits_modal(event=None):
     if modal:
         modal.showModal()
 
+def open_instructions_modal(event=None):
+    modal = document.getElementById("modal-instructions")
+    if modal:
+        modal.showModal()
+
 # function to define the Hami expression 
 def set_Hami(expression, alt_text):
     image = web.page["Hami_image"]._dom_element
