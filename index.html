@@ -25,7 +25,21 @@
                 <h1 class="my-heading font-effect-shadow-multiple interactive">Hungry Hami</h1>
                 <button id="btn-instructions" class="chibi-icon-btn" type="button" py-click="open_instructions_modal" title="How to Play">?</button>
             </nav>
-            <p class="title-tagline interactive">Can you keep hami happy?</p>
+            <section id="utility-bar">
+                <!-- The history option button (starts hidden until game starts) -->
+                <div class="show-history-toggle" id="show-history-toggle" hidden>
+                    <p>show history</p>
+                    <input type="checkbox" id="check">
+                    <label for="check" class="history-toggle-button"></label>
+                </div>
+                
+                <p class="title-tagline interactive">Can you keep hami happy?</p>
+                
+                <!-- section for displaying lives (starts hidden) -->
+                <div class="lives" id="lives" hidden>
+                    <p id="hearts"></p>
+                </div>
+            </section>
         </header>
 
         <main id="screen-menu">
@@ -51,13 +65,31 @@
         </main>
 
         <main id="screen-game" hidden>
-            <section>
-                <!-- The history option button -->
-                <div class="show-history-toggle" id="show-history-toggle">
-                    <p>show history</p>
-                    <input type="checkbox" id="check">
-                    <label for="check" class="history-toggle-button"></label>
-                </div>
+            <!-- Win Screen (hidden by default) -->
+            <section id="win-screen" class="win-screen hidden">
+            <!-- Looping Chibi Confetti -->
+            <div class="chibi-confetti" aria-hidden="true">
+                <span class="confetti c1"></span>
+                <span class="confetti c2"></span>
+                <span class="confetti c3"></span>
+                <span class="confetti c4"></span>
+                <span class="confetti c5"></span>
+                <span class="confetti c6"></span>
+                <span class="confetti c7"></span>
+                <span class="confetti c8"></span>
+                <span class="confetti c9"></span>
+                <span class="confetti c10"></span>
+                <span class="confetti c11"></span>
+                <span class="confetti c12"></span>
+            </div>
+
+            <div class="win-card">
+                <h2 class="win-title">✨ You Win! ✨</h2>
+                <p class="win-subtext">Hami is full and happy!</p>
+                <button id="btn-play-again" class="btn-play-again">
+                Play Again ➔
+                </button>
+            </div>
             </section>
 
             <!--section for projecting objects 
@@ -65,11 +97,6 @@
             <div class="objects" id="objects" hidden></div>
 
             <p id="game-message" role="status" aria-live="polite">Choose an object.</p>
-
-            <!-- section for displaying lives -->
-            <div class="lives" id="lives" hidden>
-                <p id="hearts"></p>
-            </div>
 
             <!-- section for diplaying last played objects -->
             <section class="history" id="history" hidden>
@@ -82,9 +109,11 @@
 
         <dialog id="modal-credits" class="chibi-modal">
             <div class="modal-content">
-                <h2>References & Credits</h2>
+                <h2>Credits & Info</h2>
+                <p>Version: 1.0</p>
                 <p>Game created with PyScript and Python.</p>
                 <ul>
+                    <li>Music: ["Juhani Junkala [Chiptune Adventures] 1. Stage 1" by Juhani Junkala (CC0)]</li>
                     <li>Assets & Icons: []</li>
                     <li>Inspirations: []</li>
                 </ul>
@@ -99,6 +128,7 @@
         <footer>
             <!-- Hami Image -->
             <section id="Hami_display_section">
+                <div id="hami-speech-bubble" class="chibi-speech-bubble" hidden>I'm so hungry! 🌻</div>
                 <img src="hamster_images/hamster_sweet.webp" id="Hami_image">
             </section>
         </footer>
@@ -137,6 +167,8 @@
             </div>
         </dialog>
 
+        <!-- Background Chiptune Music -->
+        <audio id="bg-music" src="Music/bg_music.ogg" loop preload="auto"></audio>
         <script type="py" src="main.py" config="./pyscript.json"></script>
     </body>
 </html>
