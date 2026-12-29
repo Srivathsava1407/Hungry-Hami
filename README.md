@@ -35,7 +35,7 @@ However, inspired by psychological subversion in games like *Doki Doki Literatur
 
 ## 🕹️ How to Play
 
-1. **Read the Prompt:** Carefully inspect the rule displayed at the top of the board.
+1. **Select a difficulty level:** Pick a difficulty level for each round and click on "PLAY GAME".
 2. **Select Matching Objects:** Click only the shapes that strictly satisfy all conditions of the active rule.
 3. **Guard Your Hearts (❤️ x5):**
    - Correct selections clear the object from the board.
